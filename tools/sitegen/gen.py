@@ -173,9 +173,9 @@ def explainer(t, m, compact=False, marker=False, bg=None, title='When does a con
     return sec(t, m, body, bg=bg)
 
 # ------------------------------------------------------------------ library counters
-COUNTERS = [('$270M', 'of Los Angeles multifamily work in the cost library'), ('451', 'bought-out trade lines'),
-            ('33', 'trades'), ('15', 'projects, completed and in construction')]
-ASOF = 'Library as of 19 October 2026. Refreshed every quarter.'
+COUNTERS = [('$270M', 'of Los Angeles multifamily work in the cost library'), ('413', 'bought-out trade lines'),
+            ('33', 'trades'), ('16', 'projects, completed and in construction')]
+ASOF = 'Cost library as of 1 December 2026. Updated monthly from new buyouts.'
 
 def counters(t, m):
     k = t['k']
@@ -491,7 +491,7 @@ def nextsteps(t, m, bg=None):
     return sec(t, m, body, bg=bg)
 
 # ------------------------------------------------------------------ page assembly
-NOTE_PKG = 'Priced from 451 bought-out trade lines across 33 trades, on 15 LV projects. Library as of 19 October 2026.'
+NOTE_PKG = 'Priced from 413 bought-out trade lines across 33 trades, on 16 LV projects. Cost library as of 1 December 2026.'
 
 def page_home(t, m):
     k = t['k']

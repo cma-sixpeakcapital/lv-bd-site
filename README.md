@@ -1,6 +1,6 @@
-# LV Construction website: redesign draft
+# LV Construction website
 
-Branch `redesign`. The live site (lvllc.com) is published from `main` and is not changed by this branch.
+lvllc.com is published from `main` (Render service `lv-bd-site`, which rebuilds on every push to `main`). The redesign went live on 22 December 2026. Work on the `redesign` branch first: it publishes to the preview address https://lv-redesign-draft.onrender.com, then merge into `main`.
 
 ## What this is
 
@@ -30,35 +30,35 @@ The pages approved as mockups on 18 and 19 November 2026 ("Light editorial", ban
 
 Each page carries two layouts: desktop from 900px wide, phone below. Between 900px and 1199px the desktop layout is scaled to fit.
 
-## Draft status
+## Status
 
 - Any address other than lvllc.com is kept out of search engines (`X-Robots-Tag: noindex` and a disallow-all `robots.txt`).
-- The contact form posts to `/api/contact` in `app.py`. It sends nothing until the settings under "Contact form" below are filled in; until then a visitor who presses Send is told to reach Schuyler directly.
+- The contact form posts to `/api/contact` in `app.py`. The site cannot send email until the settings under "Contact form" below are filled in. Until then, pressing Send opens the visitor's own email program with the note filled in and addressed to admin@lvllc.com (Chris, 22 December 2026), the address the previous site used.
 - Moving parts (counting figures, the seven-step graphic on the homepage, the ROM to GMP explainer player, the project map and its filter tabs) are in `tools/sitegen/site.js` and `tools/sitegen/extra.css`. The map uses Leaflet (in `static/site/vendor/`) with OpenStreetMap tiles; pin positions are in `GEO` in `gen2.py`.
-- The one-page ROM to GMP PDF linked from `/rom-to-gmp` is a draft that has not been approved.
-- Text in [square brackets] is content still to come.
+- The wording on the site went live on 22 December 2026 to be changed as comments come in (Chris). That includes the bidding wording, the seven steps and the one-page ROM to GMP PDF.
+- Text in [square brackets] is content still to come. One is left: a photo of Albert Wolfe.
 - The address of the package landing page (`/package`) is a working name. Settle it before it is printed in any letter.
 
-## Before this replaces the live site
+## Still to do
 
-- Fill in the contact form settings (below) and send a test note.
-- Replace every [bracketed] placeholder.
-- Choose a map tile provider for production traffic (the draft uses the public OpenStreetMap tiles).
-- Confirm the seven-step wording on the homepage. (The 70% figure on `/subcontractors` was verified with Grady on 19 November 2026.)
-- Decide the hosting plan (the live service is on Render's free plan, which sleeps when idle).
+- Fill in the contact form settings (below) and send a test note, so notes arrive without the visitor's email program.
+- Choose a map tile provider if traffic grows (the site uses the public OpenStreetMap tiles).
+- Visitor tracking, share previews and social links.
+- The cost library figures (413 bought-out trade lines, 33 trades, 16 projects, as of 1 December 2026) are in `COUNTERS`, `ASOF` and `NOTE_PKG` in `tools/sitegen/gen.py`. Update them after each monthly library update.
+- The 70% figure on `/subcontractors` was verified with Grady on 19 November 2026.
 - Merge into `main` only after Chris approves.
 
 ## Contact form
 
-Each note from `/contact` is emailed to Schuyler with Chris copied. Replying to the email answers the person who wrote.
+Once the settings below are filled in, each note from `/contact` is emailed to the addresses they name. Replying to the email answers the person who wrote.
 
 Email is sent through Resend (resend.com) over HTTPS, because Render's free plan blocks the ordinary mail ports. Set these in the Render service under Environment. No address or key is stored in this repository.
 
 | Setting | Value |
 |---|---|
 | `RESEND_API_KEY` | The sending key from the Resend account |
-| `CONTACT_TO` | Schuyler's address |
-| `CONTACT_CC` | Chris's address (several addresses are separated by commas) |
+| `CONTACT_TO` | Who receives each note |
+| `CONTACT_CC` | Optional. Who is copied (several addresses are separated by commas) |
 | `CONTACT_FROM` | Optional. The sender shown, on a domain verified with Resend. Default: `LV Construction website <website@lvllc.com>` |
 
 Notes sent from any address other than lvllc.com carry "[Draft site test]" in the subject. Junk is filtered by a hidden field, a two-second minimum and a limit of five notes an hour from one connection.

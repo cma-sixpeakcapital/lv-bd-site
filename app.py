@@ -56,8 +56,8 @@ def page(path):
 # HTTPS through Resend (resend.com), because Render's free plan blocks the ordinary mail ports.
 # Nothing is sent until the settings below are filled in on Render (see the README):
 #   RESEND_API_KEY   the sending key
-#   CONTACT_TO       who receives each note (Schuyler)
-#   CONTACT_CC       who is copied (Chris); several addresses are separated by commas
+#   CONTACT_TO       who receives each note
+#   CONTACT_CC       who is copied; several addresses are separated by commas
 #   CONTACT_FROM     the sender shown, on a domain verified with Resend
 def _addresses(name):
     return [a.strip() for a in os.environ.get(name, "").split(",") if a.strip()]
@@ -110,8 +110,8 @@ def contact():
         if wants_json:
             return jsonify(ok=ok, error=error), status
         # a browser with scripts off posts the form directly
-        line = ("Thank you. Your note is with Schuyler." if ok else
-                "This did not send. Please call Schuyler at (310) 425-9095.")
+        line = ("Thank you. We have your note." if ok else
+                "This did not send. Please email admin@lvllc.com or call Schuyler at (310) 425-9095.")
         return Response(f'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                         f'<title>LV Construction</title><body style="font-family: system-ui, sans-serif; padding: 48px 24px; color: #0B1833">'
                         f'<p style="font-size: 20px">{line}</p><p><a href="/contact" style="color: #A84A15">Back to the contact page</a></p>', status=status, mimetype="text/html")

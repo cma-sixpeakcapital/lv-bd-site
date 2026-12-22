@@ -529,9 +529,9 @@ def page_afford(m):
     return ''.join([nav(m, 'afford'), hero, stats, why, tbl, nxt, own, gen.bd(t, m), gen.footer(t, m)])
 
 # =================================================================== TEAM
-LEAD_LV = [('Grady Lakamp', 'Founding Partner and CEO', '[Bio to come from Grady]'),
+LEAD_LV = [('Grady Lakamp', 'Founding Partner and CEO', 'Leads the day-to-day management of LV Construction, which he co-founded with Joe Lakamp in 2016. He began his career at The Weitz Company in 2014.'),
            ('Pedro Rosales', 'Vice President', 'Leads construction operations: team development, project buyout, budget management and client relationships.'),
-           ('Schuyler Dietz', 'Business Development', '[Schuyler\'s bio]')]
+           ('Schuyler Dietz', 'Business Development', 'Leads business development for LV Construction and is the first call for a developer with a project to price. Developer in Residence at Six Peak Capital.')]
 LEAD_SP = [('Chris Aiello', 'Founding Partner, Six Peak Capital', 'Co-founded Six Peak in 2016 in partnership with the Steyn Group. Leads Los Angeles acquisitions and development, and equity and debt capital markets.'),
            ('Bob Kennedy', 'Founding Partner, Six Peak Capital', 'Based in New York. Leads company operations and assists with tax credit and affordable housing execution.'),
            ('Justin Krueger', 'Founder and CEO, Icon National', 'Strategic partner to LV Construction.')]
@@ -594,7 +594,7 @@ def field(fid, label, typ='text', ph='', full=False, kind='input', opts=None, re
 def page_contact(m):
     hero = page_hero(m, 'Contact us', 'Tell Schuyler what you are building.', 'Where it stands, and what you have drawn so far. No presentation and no pitch deck.', d=76, pb=px(m, 48, 28))
     send = (f'<button type="submit" class="lvsend" style="display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; background: {RUST}; color: #FFFFFF; '
-            f'font-family: {FONT}; font-weight: 700; font-size: 19px; border: none; border-radius: {t["rb"]}px; cursor: pointer; {"width: 100%; box-sizing: border-box; " if m else ""}">Send to Schuyler</button>')
+            f'font-family: {FONT}; font-weight: 700; font-size: 19px; border: none; border-radius: {t["rb"]}px; cursor: pointer; {"width: 100%; box-sizing: border-box; " if m else ""}">Send</button>')
     trap = ('<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>')
     form = (f'<form data-lvform action="/api/contact" method="post" style="position: relative; background: #FFFFFF; border: 1px solid {BD}; padding: {px(m,36,20)}px; display: grid; grid-template-columns: repeat({px(m,2,1)}, minmax(0, 1fr)); gap: 20px">'
             + field('f-name', 'Name', req=True, auto='name') + field('f-company', 'Company', auto='organization') + field('f-email', 'Email', 'email', req=True, auto='email') + field('f-phone', 'Phone', 'tel', auto='tel')

@@ -196,7 +196,18 @@
   /* ---------- 5. contact form ---------- */
   function initForm(form) {
     var status = form.querySelector('.lvform-status'), button = form.querySelector('button[type="submit"]'), opened = Date.now();
-    var FALLBACK = 'This did not send. Please email Schuyler at <a href="mailto:sfd@sixpeakcapital.com">sfd@sixpeakcapital.com</a> or call <a href="tel:+13104259095">(310) 425-9095</a>.';
+    var INBOX = 'admin@lvllc.com';
+    var LABELS = [['name', 'Name'], ['company', 'Company'], ['email', 'Email'], ['phone', 'Phone'], ['address', 'Project address'], ['units', 'Approximate units'], ['stage', 'Stage'], ['link', 'Plan set']];
+    var FALLBACK = 'Your email program should have opened with your note, addressed to <a href="mailto:' + INBOX + '">' + INBOX + '</a>. Press send there. If nothing opened, email that address or call Schuyler at <a href="tel:+13104259095">(310) 425-9095</a>.';
+    /* Until the site can send email itself, the note goes out from the visitor's own email program. */
+    function byEmail(data) {
+      var lines = [], i, body, url;
+      for (i = 0; i < LABELS.length; i++) if (data[LABELS[i][0]]) lines.push(LABELS[i][1] + ': ' + data[LABELS[i][0]]);
+      body = lines.join('\n') + '\n\n' + (data.message || '');
+      url = 'mailto:' + INBOX + '?subject=' + encodeURIComponent('Website inquiry: ' + data.name + (data.company ? ', ' + data.company : '')) + '&body=';
+      while (body.length > 200 && (url + encodeURIComponent(body)).length > 1900) body = body.slice(0, body.length - 100);
+      window.location.href = url + encodeURIComponent(body);
+    }
     function say(html, bad) { status.innerHTML = html; status.style.color = bad ? '#B42318' : '#0B1833'; }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
@@ -212,9 +223,9 @@
         .then(function (res) {
           if (!res.ok) throw new Error('not sent');
           all(form, 'div').forEach(function (d) { if (d.parentNode === form) d.style.display = 'none'; });
-          say('<strong style="font-family: \'DM Sans\', Inter, sans-serif; font-size: 22px">Thank you. Your note is with Schuyler.</strong><br>The reply will come to ' + esc(data.email) + '.');
+          say('<strong style="font-family: \'DM Sans\', Inter, sans-serif; font-size: 22px">Thank you. We have your note.</strong><br>The reply will come to ' + esc(data.email) + '.');
         })
-        .catch(function () { button.disabled = false; button.style.opacity = '1'; say(FALLBACK, true); });
+        .catch(function () { button.disabled = false; button.style.opacity = '1'; byEmail(data); say(FALLBACK); });
     });
   }
 
