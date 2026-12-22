@@ -578,7 +578,7 @@ def field(fid, label, typ='text', ph='', full=False, kind='input', opts=None, re
     return f'<div style="{"grid-column: 1 / -1; " if full else ""}">{lab}{ctl}</div>'
 
 def page_contact(m):
-    hero = page_hero(m, 'Contact us', 'Tell Schuyler what you are building.', 'Where it stands, and what you have drawn so far. No presentation and no pitch deck.', d=76, pb=px(m, 48, 28))
+    hero = page_hero(m, 'Contact us', 'Tell Schuyler what you are building.', 'Where it stands, and what you have drawn so far. We look forward to hearing from you.', d=76, pb=px(m, 48, 28))
     send = (f'<button type="submit" class="lvsend" style="display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; background: {RUST}; color: #FFFFFF; '
             f'font-family: {FONT}; font-weight: 700; font-size: 19px; border: none; border-radius: {t["rb"]}px; cursor: pointer; {"width: 100%; box-sizing: border-box; " if m else ""}">Send</button>')
     trap = ('<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>')
