@@ -33,7 +33,7 @@ Each page carries two layouts: desktop from 900px wide, phone below. Between 900
 ## Draft status
 
 - Any address other than lvllc.com is kept out of search engines (`X-Robots-Tag: noindex` and a disallow-all `robots.txt`).
-- The contact form posts to `/api/contact` in `app.py`. It sends nothing until the settings under "Contact form" below are filled in; until then a visitor who presses Send is told to reach Tom directly.
+- The contact form posts to `/api/contact` in `app.py`. It sends nothing until the settings under "Contact form" below are filled in; until then a visitor who presses Send is told to reach Schuyler directly.
 - Moving parts (counting figures, the seven-step graphic on the homepage, the ROM to GMP explainer player, the project map and its filter tabs) are in `tools/sitegen/site.js` and `tools/sitegen/extra.css`. The map uses Leaflet (in `static/site/vendor/`) with OpenStreetMap tiles; pin positions are in `GEO` in `gen2.py`.
 - The one-page ROM to GMP PDF linked from `/rom-to-gmp` is a draft that has not been approved.
 - Text in [square brackets] is content still to come.
@@ -50,14 +50,14 @@ Each page carries two layouts: desktop from 900px wide, phone below. Between 900
 
 ## Contact form
 
-Each note from `/contact` is emailed to Tom with Chris copied. Replying to the email answers the person who wrote.
+Each note from `/contact` is emailed to Schuyler with Chris copied. Replying to the email answers the person who wrote.
 
 Email is sent through Resend (resend.com) over HTTPS, because Render's free plan blocks the ordinary mail ports. Set these in the Render service under Environment. No address or key is stored in this repository.
 
 | Setting | Value |
 |---|---|
 | `RESEND_API_KEY` | The sending key from the Resend account |
-| `CONTACT_TO` | Tom's address |
+| `CONTACT_TO` | Schuyler's address |
 | `CONTACT_CC` | Chris's address (several addresses are separated by commas) |
 | `CONTACT_FROM` | Optional. The sender shown, on a domain verified with Resend. Default: `LV Construction website <website@lvllc.com>` |
 

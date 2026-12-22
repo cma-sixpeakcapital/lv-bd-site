@@ -15,7 +15,7 @@ gen.BLOB.update({
     'reading10': '/_blob/cd1f2945bffc085750e142377b4a5d61', 'reading8': '/_blob/a7f658a6b00192e6c37138d03defd8c2',
     'oxford2': '/_blob/d1e37e562e1a20cd7df172b714d599ee', 'grady': '/_blob/9c5e67357f3d17bbf70fc1cfda21763d',
 })
-gen.BLOB.update({'team_' + k: '/_blob/' + v for k, v in {'alex-rodriguez': 'ffa4fed37251204414f3b5500b84b49a', 'alfredo-tapia': '385a7dfa66d67751310c9be734d51ec1', 'alina-akopians': '35fd30a44459362e8795bf020a8e99aa', 'bob-kennedy': '7c98a65509698b06ad69f9a76c347835', 'brisa-sanchez': '06f5edadfdd7ea9c93d79ecfd24ad039', 'carlos-rocha': '644f44136f61edc6b578b76793a031bf', 'chris-aiello': '25a82112e6eb9fc70782976175e3f6f2', 'chris-andresen': 'cb780622c54af8559cd314fee6a5006f', 'daniel-carillo': 'fe3c39afeaf76f7e8f6db1bd869137dc', 'derek-sanders': 'd47a266da34a48f26dbc461f894944d6', 'devis-tejada': 'fde35379f41e8d2c8c42511ebc3da907', 'dorian-puentes': 'd8933eea1712fbd9cd59d508912ebc1d', 'grady-lakamp': '7a089a16febd800cceed99318683ea25', 'greg-smith': '07d6cf43b0999b1686e41f65ba60a4ae', 'ivan-delgado': '60b04d16fbfdcf4f37f352b0b777edd2', 'jesus-castellanos': '4593b663e6707e43d1730b85f3c7ed8c', 'joe-lakamp': '9ea88044b8207069bda2e0a57abc214a', 'jonah-dobkin': 'f9380224eec0ebecb42886eccb347616', 'justin-krueger': '9a4013009f4a41033e12264806e04770', 'kim-moreno': 'c147351bb22131d600fb7fba553bad0c', 'logan-terriquez': '43e2a088d6be608f7c2dc20a2027bcc1', 'mike-savaikie': 'd37b090db56c5b10b39af3c0a9c65550', 'nick-donald': 'eafab29775354a98324ce663916fe084', 'pedro-rosales': 'ce0ecaaa32ff5b8f46ca0f28c935dad9', 'priscilla-hernandez': '72a9e81f64b9cca4971da5b71091a2e4', 'robert-carrega': '92e02a7da8eb86c144bc9f398be4a26d', 'roy-torres': '6daeebf9bddfde07048e5146d58b86e9', 'sammy-lozano': '7e8edf3b29feead16c59ed9c8f5f53ee', 'steven-garcia': 'da39f9cd3931483b099b53e77b5596b7', 'taylor-flores': 'fda5af262732ae2fd961ffafaa75461c', 'tom-taggart': '27fa1b8482a2fb7e1341b14c8ce0875e'}.items()})
+gen.BLOB.update({'team_' + k: '/_blob/' + v for k, v in {'alex-rodriguez': 'ffa4fed37251204414f3b5500b84b49a', 'alfredo-tapia': '385a7dfa66d67751310c9be734d51ec1', 'alina-akopians': '35fd30a44459362e8795bf020a8e99aa', 'bob-kennedy': '7c98a65509698b06ad69f9a76c347835', 'brisa-sanchez': '06f5edadfdd7ea9c93d79ecfd24ad039', 'carlos-rocha': '644f44136f61edc6b578b76793a031bf', 'chris-aiello': '25a82112e6eb9fc70782976175e3f6f2', 'chris-andresen': 'cb780622c54af8559cd314fee6a5006f', 'daniel-carillo': 'fe3c39afeaf76f7e8f6db1bd869137dc', 'derek-sanders': 'd47a266da34a48f26dbc461f894944d6', 'devis-tejada': 'fde35379f41e8d2c8c42511ebc3da907', 'dorian-puentes': 'd8933eea1712fbd9cd59d508912ebc1d', 'grady-lakamp': '7a089a16febd800cceed99318683ea25', 'greg-smith': '07d6cf43b0999b1686e41f65ba60a4ae', 'ivan-delgado': '60b04d16fbfdcf4f37f352b0b777edd2', 'jesus-castellanos': '4593b663e6707e43d1730b85f3c7ed8c', 'joe-lakamp': '9ea88044b8207069bda2e0a57abc214a', 'jonah-dobkin': 'f9380224eec0ebecb42886eccb347616', 'justin-krueger': '9a4013009f4a41033e12264806e04770', 'kim-moreno': 'c147351bb22131d600fb7fba553bad0c', 'logan-terriquez': '43e2a088d6be608f7c2dc20a2027bcc1', 'mike-savaikie': 'd37b090db56c5b10b39af3c0a9c65550', 'nick-donald': 'eafab29775354a98324ce663916fe084', 'pedro-rosales': 'ce0ecaaa32ff5b8f46ca0f28c935dad9', 'priscilla-hernandez': '72a9e81f64b9cca4971da5b71091a2e4', 'robert-carrega': '92e02a7da8eb86c144bc9f398be4a26d', 'roy-torres': '6daeebf9bddfde07048e5146d58b86e9', 'sammy-lozano': '7e8edf3b29feead16c59ed9c8f5f53ee', 'steven-garcia': 'da39f9cd3931483b099b53e77b5596b7', 'taylor-flores': 'fda5af262732ae2fd961ffafaa75461c', }.items()})
 B = gen.BLOB
 t = gen.T['B']
 TX, MU, BD, EB = t['text'], t['muted'], t['border'], t['eyebrow']
@@ -40,12 +40,12 @@ def target(key, m):
 
 def contact_btn(m, big=False):
     h = 48 if (big and not m) else 44
-    return (f'<a class="nvBtn" href="{target("TalkToTom", m)}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: {h}px; '
+    return (f'<a class="nvBtn" href="{target("Contact", m)}" style="display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: {h}px; '
             f'padding: 0 {px(m, 22, 16)}px; background: {RUST}; color: #FFFFFF; font-weight: 700; font-size: {px(m, 17, 16)}px; border-radius: {t["rb"]}px; '
             f'text-decoration: none; white-space: nowrap; flex: none">Contact us{ARW.format(s=16)}</a>')
 
 def nav(m, active=None, minimal=False, style=None):
-    """The banner. Same six items on every page: logo (home), five page links, Contact us (Tom's contact page).
+    """The banner. Same six items on every page: logo (home), five page links, Contact us (the contact page).
     A: button links on a white bar. B: logo row over a full-width Denim tab band. C: one Denim bar."""
     st = style or NAV_STYLE
     cur = lambda key: ' aria-current="page"' if key == active else ''
@@ -103,8 +103,8 @@ def nav(m, active=None, minimal=False, style=None):
     return f'<header style="background: {DENIM}">{wrap(m, inner)}</header>'
 
 WIRE = {'How we price': 'HowWePrice', 'ROM to GMP': 'RomToGmp', 'Projects': 'Projects', 'All projects': 'Projects', 'Affordable housing': 'Affordable', 'Team': 'Team',
-        'Subcontractors': 'Subs', 'Talk to Tom': 'TalkToTom', 'Contact us': 'TalkToTom', 'Book a call': 'TalkToTom', 'Send a plan set': 'TalkToTom', 'Get the full breakdown': 'TalkToTom',
-        'Ask for the cost sheet': 'TalkToTom', 'Received a package from us?': 'Package', 'Watch the one-minute explainer': 'RomToGmp',
+        'Subcontractors': 'Subs', 'Talk to Schuyler': 'Contact', 'Contact us': 'Contact', 'Book a call': 'Contact', 'Send a plan set': 'Contact', 'Get the full breakdown': 'Contact',
+        'Ask for the cost sheet': 'Contact', 'Received a package from us?': 'Package', 'Watch the one-minute explainer': 'RomToGmp',
         'See when the number becomes a guarantee': 'RomToGmp'}
 
 def wire(body, m):
@@ -209,7 +209,7 @@ def page_price(m):
                             'A ROM is a hard-cost benchmark. It is not a guaranteed maximum price, a lump-sum bid or an offer.')
                  + f'<div style="height: {px(m,32,20)}px"></div><ul style="list-style: none; margin: 0; padding: 0; max-width: 860px">{lis}</ul>'
                  + f'<div style="margin-top: {px(m,28,20)}px">{textlink(t, "See when the number becomes a guarantee")}</div>')
-    return ''.join([nav(m, 'price'), hero, gen.counters(t, m), behind, st, receive, checked, cannot, gen.tom(t, m), gen.footer(t, m, True)])
+    return ''.join([nav(m, 'price'), hero, gen.counters(t, m), behind, st, receive, checked, cannot, gen.bd(t, m), gen.footer(t, m, True)])
 
 # =================================================================== ROM TO GMP
 STG = [('ROM', 'Rough order of magnitude', 'Built from early plans and our own bid history.', 'Use it to underwrite the deal. It is a budget, not a price.', 'No', 'no', '100%'),
@@ -274,7 +274,7 @@ def page_gmp(m):
           f'<div><div style="font-family: {DISP}; font-weight: 600; font-size: 21px; color: {TX}">Explaining this to your lender or equity partner?</div>'
           f'<div style="font-size: 16px; color: {MU}; margin-top: 4px">One page, PDF. Draft.</div></div>{btn(t, m, "Download the one-pager", primary=False, full=m)}</div>')
     faq = sec(t, m, head(m, 'Questions', 'What developers ask us') + f'<div style="height: {px(m,32,20)}px"></div>{qa}{dl}', bg=t['bg2'])
-    return ''.join([nav(m, 'gmp'), hero, stg, start, line, faq, gen.tom(t, m), gen.footer(t, m, True)])
+    return ''.join([nav(m, 'gmp'), hero, stg, start, line, faq, gen.bd(t, m), gen.footer(t, m, True)])
 
 # =================================================================== PROJECTS
 DONE = [('Berryman I', 'Mar Vista', '156', '82,700', '2025', 'berry', 'Berryman I at dusk, seen from above'),
@@ -331,11 +331,11 @@ def tabs(m, items):
 
 # =================================================================== ADDED 19 NOV: partnership, what we build, awarded work, Six Peak
 SIXPEAK = 'https://www.sixpeakcapital.com/'
-TOM_EMAIL = 'tpt@sixpeakcapital.com'
-TOM_PHONE = ('+17242720182', '(724) 272-0182')      # one number for calls and texts (Chris, 19 Nov)
+BD_EMAIL = 'sfd@sixpeakcapital.com'
+BD_PHONE = ('+13104259095', '(310) 425-9095')      # Schuyler's cell, the only number shown (Chris, 22 Dec)
 
 def phone():
-    return f'<a href="tel:{TOM_PHONE[0]}" style="color: #A84A15; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{TOM_PHONE[1]}</a>'
+    return f'<a href="tel:{BD_PHONE[0]}" style="color: #A84A15; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{BD_PHONE[1]}</a>'
 
 def mail(addr):
     return f'<a href="mailto:{addr}" style="color: #A84A15; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{addr}</a>'
@@ -380,12 +380,12 @@ def page_projects(m):
                      total=('Ten projects', '927 units', {0: 'Ten projects', 3: '927'})))
     aw = sec(t, m, head(m, 'Awarded, in preconstruction', 'One project, 206 units') + f'<div style="height: {px(m,40,24)}px"></div>'
              + table(m, [('Project', 'left'), ('Submarket', 'left'), ('Program', 'left'), ('Units', 'right')], AWARDED), pt=0)
-    return ''.join([nav(m, 'projects'), hero, mapsec, done, uc, aw, gen.tom(t, m, bg=t['bg2']), gen.footer(t, m)])
+    return ''.join([nav(m, 'projects'), hero, mapsec, done, uc, aw, gen.bd(t, m, bg=t['bg2']), gen.footer(t, m)])
 
 # =================================================================== PROJECT PAGES (the eight completed buildings)
 # Facts and where they came from (19 Nov 2026): structure and architect from each building's City of Los Angeles certificate of occupancy
 # (Berryman I and II, Oxford, Kenmore, Bonner), the March 2026 offering memorandum (Wilton) and the project team directories and architect
-# contracts in the Six Peak Dropbox (Venice, Reading); leasable units, apartments, square feet and delivery from the live site and Tom's pitchbook.
+# contracts in the Six Peak Dropbox (Venice, Reading); leasable units, apartments, square feet and delivery from the live site and the LV pitchbook.
 def _b(name, addr, hood, delivered, lu, apts, sf, levels, levels_note, headline, structure, architect, para, hero, hero_alt, gal, program=None, credit=None):
     return dict(name=name, addr=addr, hood=hood, delivered=delivered, lu=lu, apts=apts, sf=sf, levels=levels, levels_note=levels_note, headline=headline,
                 structure=structure, architect=architect, para=para, hero=hero, hero_alt=hero_alt, gal=gal, program=program, credit=credit)
@@ -496,7 +496,7 @@ def project_page(slug):
         more = [DONE[(at + k) % len(DONE)] for k in (1, 2, 3)]
         others = sec(t, m, head(m, 'More buildings', 'Buildings like this one') + f'<div style="height: {px(m,36,24)}px"></div>'
                      + f'<div style="display: grid; grid-template-columns: repeat({px(m,3,1)}, minmax(0, 1fr)); gap: {px(m,28,28)}px">' + ''.join(done_card(m, p, ratio='4 / 3') for p in more) + '</div>')
-        return ''.join([nav(m, 'projects'), top, story, gallery, others, gen.tom(t, m, bg=t['bg2']), gen.footer(t, m)])
+        return ''.join([nav(m, 'projects'), top, story, gallery, others, gen.bd(t, m, bg=t['bg2']), gen.footer(t, m)])
     return page
 
 # =================================================================== AFFORDABLE
@@ -507,7 +507,7 @@ AFF = [('Bonded', 'Payment and performance bonds are in force on five projects. 
 LIHTC = [r for r in UC if r[2] == '4% tax credit']
 
 def page_afford(m):
-    cta = f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "Talk to Tom", full=m)}{btn(t, m, "Send a plan set", primary=False, full=m)}</div>'
+    cta = f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "Talk to Schuyler", full=m)}{btn(t, m, "Send a plan set", primary=False, full=m)}</div>'
     hero = page_hero(m, 'Affordable housing', 'Tax credit housing, built by a team that closes tax credit deals itself.',
                      'LV Affordable Construction LP builds 4% tax credit housing. Its owner group develops and invests in tax credit projects of its own, so we know what the lender and the investor need from the builder.', cta, pb=px(m, 56, 32))
     stats = sec(t, m, stat_row(m, [('6', 'tax credit projects in progress'), ('677', 'units of 4% tax credit housing'), ('About $150M', 'bonding capacity'), ('5', 'projects under payment and performance bonds today')]),
@@ -526,12 +526,12 @@ def page_afford(m):
     nxt = sec(t, m, head(m, 'Awarded', 'Next: 206 units in Northridge', '8350 Reseda Blvd is a Six Peak joint venture: 206 units, all affordable, financed with 4% tax credits. LV Affordable Construction LP is the builder.')
               + f'<div style="height: {px(m,36,22)}px"></div>'
               + table(m, [('Project', 'left'), ('Submarket', 'left'), ('Units', 'right'), ('Stage', 'right')], [('8350 Reseda Blvd', 'Northridge', '206', 'Awarded, in preconstruction')]), pt=0)
-    return ''.join([nav(m, 'afford'), hero, stats, why, tbl, nxt, own, gen.tom(t, m), gen.footer(t, m)])
+    return ''.join([nav(m, 'afford'), hero, stats, why, tbl, nxt, own, gen.bd(t, m), gen.footer(t, m)])
 
 # =================================================================== TEAM
 LEAD_LV = [('Grady Lakamp', 'Founding Partner and CEO', '[Bio to come from Grady]'),
            ('Pedro Rosales', 'Vice President', 'Leads construction operations: team development, project buyout, budget management and client relationships.'),
-           ('Tom Taggart', 'Head of Business Development', '[Tom\'s approved bio]')]
+           ('Schuyler Dietz', 'Business Development', '[Schuyler\'s bio]')]
 LEAD_SP = [('Chris Aiello', 'Founding Partner, Six Peak Capital', 'Co-founded Six Peak in 2016 in partnership with the Steyn Group. Leads Los Angeles acquisitions and development, and equity and debt capital markets.'),
            ('Bob Kennedy', 'Founding Partner, Six Peak Capital', 'Based in New York. Leads company operations and assists with tax credit and affordable housing execution.'),
            ('Justin Krueger', 'Founder and CEO, Icon National', 'Strategic partner to LV Construction.')]
@@ -575,7 +575,7 @@ def page_team(m):
                    f'<div style="display: grid; grid-template-columns: repeat({px(m,6,2)}, minmax(0, 1fr)); gap: {px(m,"28px 24px","24px 16px")}">{cards}</div></div>')
     bench = sec(t, m, head(m, 'The bench', 'Who runs the work, in the office and in the field') + f'<div style="height: {px(m,40,26)}px"></div>'
                 + f'<div style="display: flex; flex-direction: column; gap: {px(m,48,36)}px">{groups}</div>', bg=t['bg2'])
-    return ''.join([nav(m, 'team'), hero, lv, sp, bench, gen.tom(t, m), gen.footer(t, m)])
+    return ''.join([nav(m, 'team'), hero, lv, sp, bench, gen.bd(t, m), gen.footer(t, m)])
 
 # =================================================================== TALK TO TOM
 def field(fid, label, typ='text', ph='', full=False, kind='input', opts=None, req=False, auto=''):
@@ -592,25 +592,25 @@ def field(fid, label, typ='text', ph='', full=False, kind='input', opts=None, re
     return f'<div style="{"grid-column: 1 / -1; " if full else ""}">{lab}{ctl}</div>'
 
 def page_contact(m):
-    hero = page_hero(m, 'Contact us', 'Tell Tom what you are building.', 'Where it stands, and what you have drawn so far. No presentation and no pitch deck.', d=76, pb=px(m, 48, 28))
+    hero = page_hero(m, 'Contact us', 'Tell Schuyler what you are building.', 'Where it stands, and what you have drawn so far. No presentation and no pitch deck.', d=76, pb=px(m, 48, 28))
     send = (f'<button type="submit" class="lvsend" style="display: inline-flex; align-items: center; justify-content: center; min-height: 54px; padding: 0 28px; background: {RUST}; color: #FFFFFF; '
-            f'font-family: {FONT}; font-weight: 700; font-size: 19px; border: none; border-radius: {t["rb"]}px; cursor: pointer; {"width: 100%; box-sizing: border-box; " if m else ""}">Send to Tom</button>')
+            f'font-family: {FONT}; font-weight: 700; font-size: 19px; border: none; border-radius: {t["rb"]}px; cursor: pointer; {"width: 100%; box-sizing: border-box; " if m else ""}">Send to Schuyler</button>')
     trap = ('<div aria-hidden="true" style="position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>')
     form = (f'<form data-lvform action="/api/contact" method="post" style="position: relative; background: #FFFFFF; border: 1px solid {BD}; padding: {px(m,36,20)}px; display: grid; grid-template-columns: repeat({px(m,2,1)}, minmax(0, 1fr)); gap: 20px">'
             + field('f-name', 'Name', req=True, auto='name') + field('f-company', 'Company', auto='organization') + field('f-email', 'Email', 'email', req=True, auto='email') + field('f-phone', 'Phone', 'tel', auto='tel')
             + field('f-address', 'Project address', full=True) + field('f-units', 'Approximate units')
             + field('f-stage', 'Where does the project stand?', kind='select', opts=['A site, nothing drawn', 'Entitlement set', 'Permit-ready drawings', 'A builder is already on'])
-            + field('f-link', 'Link to the plan set, if you have one', 'url', full=True) + field('f-message', 'Anything else Tom should know', kind='textarea', full=True)
+            + field('f-link', 'Link to the plan set, if you have one', 'url', full=True) + field('f-message', 'Anything else Schuyler should know', kind='textarea', full=True)
             + trap
             + f'<div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 16px; align-items: center">{send}'
             f'<span style="font-size: 15px; color: {MU}">It is free, and it is not a bid.</span></div>'
             f'<p class="lvform-status" role="status" aria-live="polite" style="grid-column: 1 / -1; margin: 0; font-size: 16px; line-height: 1.5; color: {TX}"></p></form>')
-    ph = (f'<div style="width: 96px; height: 96px; flex: none; background: #E2E7F0; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; line-height: 1.3; color: {MU}; padding: 8px; box-sizing: border-box">[Photo: Tom Taggart]</div>')
-    card = (f'<div style="display: flex; gap: 18px; align-items: center">{ph}<div><div style="font-family: {DISP}; font-weight: 600; font-size: 24px; color: {TX}">Tom Taggart</div>'
-            f'<div style="font-size: 16px; color: {MU}">Head of Business Development</div></div></div>'
-            f'<div style="margin-top: 18px; font-size: 17px; line-height: 1.8; color: {TX}"><div>{phone()}</div><div>{mail(TOM_EMAIL)}</div></div>'
+    ph = (f'<div style="width: 96px; height: 96px; flex: none; background: #E2E7F0; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; line-height: 1.3; color: {MU}; padding: 8px; box-sizing: border-box">[Photo: Schuyler Dietz]</div>')
+    card = (f'<div style="display: flex; gap: 18px; align-items: center">{ph}<div><div style="font-family: {DISP}; font-weight: 600; font-size: 24px; color: {TX}">Schuyler Dietz</div>'
+            f'<div style="font-size: 16px; color: {MU}">Business Development</div></div></div>'
+            f'<div style="margin-top: 18px; font-size: 17px; line-height: 1.8; color: {TX}"><div>{phone()}</div><div>{mail(BD_EMAIL)}</div></div>'
             f'<div style="margin-top: 18px">{btn(t, m, "Book a call", primary=False, full=m)}</div>')
-    nx = [('Tom replies', 'Himself, by phone or email.'), ('If you sent a set', 'You get our number: total, per square foot and per unit, what we assumed, and the places it can move.'),
+    nx = [('Schuyler replies', 'By phone or email.'), ('If you sent a set', 'You get our number: total, per square foot and per unit, what we assumed, and the places it can move.'),
           ('No strings', 'It is free, and it is not a bid.')]
     nxt = ''.join(f'<li style="padding: 14px 0; border-top: 1px solid {BD}"><span style="display: block; font-weight: 600; font-size: 17px; color: {TX}">{a}</span><span style="display: block; font-size: 16px; line-height: 1.5; color: {MU}">{b}</span></li>' for a, b in nx)
     side = (f'<div><div style="border-top: 2px solid {TX}; padding-top: 24px">{card}</div>'
@@ -789,13 +789,13 @@ gen.pcard = _pcard      # the homepage's building cards lead to their project pa
 # =================================================================== HOME + PACKAGE (round 1 B, corrected)
 def page_home(m):
     return ''.join([nav(m, None), gen.hero_home(t, m), gen.counters(t, m), gen.explainer(t, m), gen.projects(t, m, bg=t['bg2']), partnership(m), what_we_build(m, bg=t['bg2']),
-                    gen.doors(t, m), gen.tom(t, m), gen.footer(t, m)])
+                    gen.doors(t, m), gen.bd(t, m), gen.footer(t, m)])
 
 def page_pkg(m):
     st = gen.steps(t, m, title='How your number was built', note=gen.NOTE_PKG, eb='Behind the number')
     pj = gen.projects(t, m, n=3, title='Three LV buildings closest to yours', eb='Who we are', intro=False, stats=False)
     return ''.join([nav(m, None), gen.hero_pkg(t, m), st, gen.isnot(t, m, bg=t['bg2']),
-                    gen.explainer(t, m, compact=True, marker=True, title='When your number becomes a guarantee'), gen.nextsteps(t, m, bg=t['bg2']), pj, gen.tom(t, m), gen.footer(t, m, True)])
+                    gen.explainer(t, m, compact=True, marker=True, title='When your number becomes a guarantee'), gen.nextsteps(t, m, bg=t['bg2']), pj, gen.bd(t, m), gen.footer(t, m, True)])
 
 OPTIONS = [('A', 'Button links', 'Each page link is its own button on a white bar. The current page is filled navy.'),
            ('B', 'Navy tab band', 'Logo and Contact us on top, the five pages as full-width tabs below. The current page is underlined in rust.'),
@@ -833,7 +833,7 @@ def page_banner(m):
 
 PAGES = [('Home', 'Homepage', page_home), ('Package', 'Package landing page', page_pkg), ('HowWePrice', 'How we price', page_price), ('RomToGmp', 'ROM to GMP', page_gmp),
          ('Projects', 'Projects', page_projects), *[('Project_' + slug, 'Project page (' + BUILT[slug]['name'] + ')', project_page(slug)) for slug in BUILT], ('Affordable', 'Affordable housing', page_afford),
-         ('Team', 'Team', page_team), ('TalkToTom', 'Contact us', page_contact), ('Subs', 'Subcontractors', page_subs)]
+         ('Team', 'Team', page_team), ('Contact', 'Contact us', page_contact), ('Subs', 'Subcontractors', page_subs)]
 BOARDS = []
 for key, name, fn in PAGES:
     for dev in ('Desktop', 'Phone'):
@@ -844,9 +844,10 @@ BOARDS.append(('Banner_Options.dc.html', 'Banner options', 'Banner', 'Banner opt
 def build(heights):
     os.makedirs(OUT, exist_ok=True)
     for f, title, key, name, m, fn in BOARDS:
-        body = re.sub(r'<div style="width: (\d+)px; height: \d+px; flex: none;[^"]*">\[Photo: Tom Taggart\]</div>',
-                      lambda mo: f'<img src="{B["team_tom-taggart"]}" alt="Tom Taggart" style="width: {mo.group(1)}px; height: {mo.group(1)}px; flex: none; object-fit: cover; display: block">', fn(m))
-        assert '[Photo: Tom Taggart]' not in body, f
+        body = fn(m)
+        if 'team_schuyler-dietz' in B:     # a headshot, once there is one
+            body = re.sub(r'<div style="width: (\d+)px; height: \d+px; flex: none;[^"]*">\[Photo: Schuyler Dietz\]</div>',
+                          lambda mo: f'<img src="{B["team_schuyler-dietz"]}" alt="Schuyler Dietz" style="width: {mo.group(1)}px; height: {mo.group(1)}px; flex: none; object-fit: cover; display: block">', body)
         body = wire(body, m)
         open(os.path.join(OUT, f), 'w', encoding='utf-8').write(gen.doc(t, title, body, 390 if m else 1440, heights.get(f, 3000), css=NAV_CSS))
 

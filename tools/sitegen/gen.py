@@ -101,7 +101,7 @@ def nav(t, m, minimal=False):
     k = t['k']
     links = ['How we price', 'ROM to GMP', 'Projects', 'Affordable housing', 'Team']
     lg = logo(t, m, panel=(k == 'A'))
-    right = btn(t, m, 'Talk to Tom', small=True)
+    right = btn(t, m, 'Talk to Schuyler', small=True)
     if m:
         menu = '' if minimal else (f'<button type="button" aria-label="Menu" style="width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; '
                                    f'background: transparent; border: 1.5px solid {t["border"]}; border-radius: {t["rb"]}px; color: {t["text"]}">{MENU_ICON}</button>')
@@ -325,17 +325,17 @@ def projects(t, m, bg=None, n=4, title='We built for ourselves first.', eb='Trac
     body = f'{head}{st}<div style="height: {px(m,44,28)}px"></div>{grid}{more}'
     return sec(t, m, body, bg=bg)
 
-# ------------------------------------------------------------------ Tom
-def tom(t, m, bg=None):
+# ------------------------------------------------------------------ business development contact
+def bd(t, m, bg=None):
     k = t['k']
     ph = (f'<div style="width: {px(m,132,96)}px; height: {px(m,132,96)}px; flex: none; border-radius: {999 if k != "B" else 0}px; background: {t["ph"]}; display: flex; align-items: center; '
-          f'justify-content: center; text-align: center; font-size: 12px; line-height: 1.3; color: {t["muted"]}; padding: 8px; box-sizing: border-box">[Photo: Tom Taggart]</div>')
-    who = (f'<div><div style="font-family: {DISP}; font-weight: 600; font-size: {px(m,24,21)}px; color: {t["text"]}">Tom Taggart</div>'
-           f'<div style="font-size: 16px; color: {t["muted"]}">Head of Business Development</div>'
-           f'<div style="margin-top: 8px; font-size: 16px; color: {t["text"]}"><a href="tel:+17242720182" style="color: {t["text"]}; text-decoration: underline; text-underline-offset: 3px">(724) 272-0182</a> | <a href="mailto:tpt@sixpeakcapital.com" style="color: {t["text"]}; text-decoration: underline; text-underline-offset: 3px">tpt@sixpeakcapital.com</a></div></div>')
+          f'justify-content: center; text-align: center; font-size: 12px; line-height: 1.3; color: {t["muted"]}; padding: 8px; box-sizing: border-box">[Photo: Schuyler Dietz]</div>')
+    who = (f'<div><div style="font-family: {DISP}; font-weight: 600; font-size: {px(m,24,21)}px; color: {t["text"]}">Schuyler Dietz</div>'
+           f'<div style="font-size: 16px; color: {t["muted"]}">Business Development</div>'
+           f'<div style="margin-top: 8px; font-size: 16px; color: {t["text"]}"><a href="tel:+13104259095" style="color: {t["text"]}; text-decoration: underline; text-underline-offset: 3px">(310) 425-9095</a> | <a href="mailto:sfd@sixpeakcapital.com" style="color: {t["text"]}; text-decoration: underline; text-underline-offset: 3px">sfd@sixpeakcapital.com</a></div></div>')
     btns = f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "Book a call", full=m)}{btn(t, m, "Send a plan set", primary=False, full=m)}</div>'
-    head = (f'{eyebrow(t, "Talk to us")}<div style="height: 14px"></div>{h2(t, m, "One call with Tom is the fastest way to a number.", 640)}'
-            f'<div style="height: 14px"></div>{lead(t, m, "No presentation and no pitch deck. Tell him what you are building and where it stands.", 560)}')
+    head = (f'{eyebrow(t, "Talk to us")}<div style="height: 14px"></div>{h2(t, m, "One call with Schuyler is the fastest way to a number.", 640)}'
+            f'<div style="height: 14px"></div>{lead(t, m, "No presentation and no pitch deck. Tell us what you are building and where it stands.", 560)}')
     card = f'<div style="display: flex; gap: {px(m,24,16)}px; align-items: center">{ph}{who}</div><div style="height: 24px"></div>{btns}'
     if k == 'B':
         inner = (f'<div style="border-top: 2px solid {t["text"]}; padding-top: {px(m,40,28)}px; display: grid; grid-template-columns: repeat({px(m,2,1)}, minmax(0, 1fr)); gap: {px(m,64,28)}px; align-items: start">'
@@ -429,7 +429,7 @@ def selector(t, m):
     return f'<div>{lab}<div style="{br}display: flex; flex-wrap: wrap; gap: {gap}">{chips}</div></div>'
 
 def cta_pkg(t, m):
-    return (f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "Get the full breakdown", full=m)}{btn(t, m, "Text Tom: (724) 272-0182", primary=False, full=m)}</div>')
+    return (f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "Get the full breakdown", full=m)}{btn(t, m, "Text Schuyler: (310) 425-9095", primary=False, full=m)}</div>')
 
 def hero_pkg(t, m):
     k = t['k']
@@ -474,9 +474,9 @@ def isnot(t, m, bg=None):
             f'{col("What it is", IS, IC_CHECK, pos)}{col("What it is not", ISNOT, IC_X, neg)}</div>')
     return sec(t, m, body, bg=bg)
 
-NEXT = [('Answer the one question in the letter.', 'A line back to Tom, or a text, is all it takes.'),
+NEXT = [('Answer the one question in the letter.', 'A line back to Schuyler, or a text, is all it takes.'),
         ('We re-run the number.', 'You get the full 16-division breakdown the same week.'),
-        ('Tom calls on Thursday.', 'If a builder is already on this one, keep our number as a check on theirs, and tell us about the next project.')]
+        ('Schuyler calls on Thursday.', 'If a builder is already on this one, keep our number as a check on theirs, and tell us about the next project.')]
 
 def nextsteps(t, m, bg=None):
     k = t['k']
@@ -496,11 +496,11 @@ NOTE_PKG = 'Priced from 451 bought-out trade lines across 33 trades, on 15 LV pr
 def page_home(t, m):
     k = t['k']
     if k == 'A':
-        parts = [nav(t, m), hero_home(t, m), counters(t, m), doors(t, m), explainer(t, m, bg=t['bg2']), projects(t, m), tom(t, m, bg=t['bg2']), footer(t, m)]
+        parts = [nav(t, m), hero_home(t, m), counters(t, m), doors(t, m), explainer(t, m, bg=t['bg2']), projects(t, m), bd(t, m, bg=t['bg2']), footer(t, m)]
     elif k == 'B':
-        parts = [nav(t, m), hero_home(t, m), counters(t, m), explainer(t, m), projects(t, m, bg=t['bg2']), doors(t, m), tom(t, m, bg=None), footer(t, m)]
+        parts = [nav(t, m), hero_home(t, m), counters(t, m), explainer(t, m), projects(t, m, bg=t['bg2']), doors(t, m), bd(t, m, bg=None), footer(t, m)]
     else:
-        parts = [nav(t, m), hero_home(t, m), counters(t, m), steps(t, m, bg=t['bg2']), doors(t, m), projects(t, m, bg=t['bg2']), tom(t, m), footer(t, m)]
+        parts = [nav(t, m), hero_home(t, m), counters(t, m), steps(t, m, bg=t['bg2']), doors(t, m), projects(t, m, bg=t['bg2']), bd(t, m), footer(t, m)]
     return ''.join(parts)
 
 def page_pkg(t, m):
@@ -508,13 +508,13 @@ def page_pkg(t, m):
     st = steps(t, m, title='How your number was built', note=NOTE_PKG, eb='Behind the number', bg=(t['bg2'] if k != 'B' else None))
     pj = projects(t, m, n=3, title='Three LV buildings closest to yours', eb='Who we are', intro=False, stats=False, bg=(t['bg2'] if k != 'B' else None))
     if k == 'C':
-        parts = [nav(t, m, True), hero_pkg(t, m), st, isnot(t, m), nextsteps(t, m, bg=t['bg2']), pj, tom(t, m), footer(t, m, True)]
+        parts = [nav(t, m, True), hero_pkg(t, m), st, isnot(t, m), nextsteps(t, m, bg=t['bg2']), pj, bd(t, m), footer(t, m, True)]
     elif k == 'A':
         parts = [nav(t, m, True), hero_pkg(t, m), st, isnot(t, m), explainer(t, m, compact=True, marker=True, bg=t['bg2'], title='When your number becomes a guarantee'),
-                 nextsteps(t, m), pj, tom(t, m), footer(t, m, True)]
+                 nextsteps(t, m), pj, bd(t, m), footer(t, m, True)]
     else:
         parts = [nav(t, m, True), hero_pkg(t, m), st, isnot(t, m, bg=t['bg2']), explainer(t, m, compact=True, marker=True, title='When your number becomes a guarantee'),
-                 nextsteps(t, m, bg=t['bg2']), pj, tom(t, m), footer(t, m, True)]
+                 nextsteps(t, m, bg=t['bg2']), pj, bd(t, m), footer(t, m, True)]
     return ''.join(parts)
 
 def doc(t, title, body, w, h, css=''):

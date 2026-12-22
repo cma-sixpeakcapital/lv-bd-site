@@ -56,7 +56,7 @@ def page(path):
 # HTTPS through Resend (resend.com), because Render's free plan blocks the ordinary mail ports.
 # Nothing is sent until the settings below are filled in on Render (see the README):
 #   RESEND_API_KEY   the sending key
-#   CONTACT_TO       who receives each note (Tom)
+#   CONTACT_TO       who receives each note (Schuyler)
 #   CONTACT_CC       who is copied (Chris); several addresses are separated by commas
 #   CONTACT_FROM     the sender shown, on a domain verified with Resend
 def _addresses(name):
@@ -110,8 +110,8 @@ def contact():
         if wants_json:
             return jsonify(ok=ok, error=error), status
         # a browser with scripts off posts the form directly
-        line = ("Thank you. Your note is with Tom." if ok else
-                "This did not send. Please call Tom at (724) 272-0182.")
+        line = ("Thank you. Your note is with Schuyler." if ok else
+                "This did not send. Please call Schuyler at (310) 425-9095.")
         return Response(f'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                         f'<title>LV Construction</title><body style="font-family: system-ui, sans-serif; padding: 48px 24px; color: #0B1833">'
                         f'<p style="font-size: 20px">{line}</p><p><a href="/contact" style="color: #A84A15">Back to the contact page</a></p>', status=status, mimetype="text/html")
@@ -121,7 +121,7 @@ def contact():
         value = str(src.get(key) or "").strip()[:cap]
         data[key] = value if key == "message" else " ".join(value.split())      # one line each: nothing can add a header
     if not data["name"] or not EMAIL_RE.match(data["email"]):
-        return reply(False, 400, "Please add your name and an email address Tom can reply to.")
+        return reply(False, 400, "Please add your name and an email address we can reply to.")
 
     # Automated junk: a filled-in hidden field, or a form sent within two seconds of loading.
     # It gets the same answer as a real note, and nothing is sent.
@@ -134,7 +134,7 @@ def contact():
 
     ip = (request.headers.get("X-Forwarded-For", request.remote_addr or "").split(",")[0]).strip()
     if _too_many(ip):
-        return reply(False, 429, "Too many notes from this connection. Please call Tom.")
+        return reply(False, 429, "Too many notes from this connection. Please call Schuyler.")
 
     lines = [f"{label}: {data[key]}" for key, label, _cap in FIELDS if key != "message" and data[key]]
     text = ("\n".join(lines) + "\n\n" + (data["message"] or "(no note)")
@@ -148,7 +148,7 @@ def contact():
         return reply(False, 503, "The form is not connected yet.")
     try:
         sent = _send_email(subject[:200], text, data["email"])
-    except Exception as exc:  # the visitor is told to reach Tom directly; the cause is in the service log
+    except Exception as exc:  # the visitor is told to reach Schuyler directly; the cause is in the service log
         app.logger.error("Contact form: sending failed: %s", exc)
         sent = False
     return reply(True) if sent else reply(False, 502, "Sending failed.")

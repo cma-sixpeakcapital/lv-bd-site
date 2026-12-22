@@ -16,7 +16,7 @@ How the pages are made
 Moving parts (counting figures, the seven-step graphic, the explainer player, the project map) are in site.js and extra.css
 beside this script; the build copies them into static/site/. The map uses Leaflet, kept in static/site/vendor/.
 
-The contact form posts to /api/contact in app.py, which emails Tom once the sending settings are in place (see the README).
+The contact form posts to /api/contact in app.py, which emails Schuyler once the sending settings are in place (see the README).
 """
 import hashlib, os, re, shutil, sys, html
 
@@ -40,7 +40,7 @@ PAGES = {
     'Affordable': ('/affordable-housing', 'affordable-housing.html', 'Affordable housing | LV Construction',
                    'LV Affordable Construction LP builds 4% tax credit housing in Los Angeles, bonded, for sponsors, lenders and investors.'),
     'Team': ('/team', 'team.html', 'Team | LV Construction', 'The people who would build your job: LV Construction leadership, project management, superintendents and office.'),
-    'TalkToTom': ('/contact', 'contact.html', 'Contact us | LV Construction', 'Tell Tom Taggart what you are building and where it stands.'),
+    'Contact': ('/contact', 'contact.html', 'Contact us | LV Construction', 'Tell Schuyler Dietz what you are building and where it stands.'),
     'Subs': ('/subcontractors', 'subcontractors.html', 'Subcontractors | LV Construction',
              'The trade base LV Construction has built job by job: how trades are vetted and the divisions covered.'),
 }
@@ -67,18 +67,32 @@ ONE_PAGER = '/static/site/docs/lv-rom-to-gmp-one-pager-draft.pdf'
 
 gen2.target = lambda key, m: PAGES[key][0]     # links go to real routes instead of canvas artboards
 
-TOM = re.compile(r'<div style="width: (\d+)px; height: \d+px; flex: none;[^"]*">\[Photo: Tom Taggart\]</div>')
+# Schuyler's headshot: drop schuyler-dietz.jpg (square, 600px or more) into static/site/img/team/ and rebuild.
+# Until then the photo spaces show the initials on the same tint.
+BD_NAME = 'Schuyler Dietz'
+BD_HEADSHOT = os.path.isfile(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'static', 'site', 'img', 'team', 'schuyler-dietz.jpg'))
+BD_SLOT = re.compile(r'<div style="([^"]*)">\[Photo: ' + BD_NAME + r'\]</div>')
+
+
+def bd_photo(mo):
+    st = mo.group(1)
+    fixed = re.search(r'width: (\d+)px; height: \d+px', st)
+    if BD_HEADSHOT:
+        box = f'width: {fixed.group(1)}px; height: {fixed.group(1)}px; flex: none' if fixed else 'width: 100%; aspect-ratio: 1 / 1'
+        return f'<img src="{IMG}team/schuyler-dietz.jpg" alt="{BD_NAME}" style="{box}; object-fit: cover; display: block">'
+    st = re.sub(r'font-size: \d+px', f'font-size: {34 if fixed else 72}px', st)
+    st = re.sub(r'(?<![-\w])color: #[0-9A-Fa-f]{6}', 'color: #0B1833', st)
+    return f'<div role="img" aria-label="{BD_NAME}" style="{st}; font-family: \'DM Sans\', Inter, sans-serif; font-weight: 600; letter-spacing: 0.02em">SD</div>'
 
 
 def body(fn, m):
-    b = TOM.sub(lambda mo: f'<img src="{gen.BLOB["team_tom-taggart"]}" alt="Tom Taggart" style="width: {mo.group(1)}px; height: {mo.group(1)}px; '
-                           f'flex: none; object-fit: cover; display: block">', fn(m))
-    assert '[Photo: Tom Taggart]' not in b
+    b = BD_SLOT.sub(bd_photo, fn(m))
+    assert '[Photo: ' + BD_NAME + ']' not in b
     b = gen2.wire(b, m)
     # photos load only when their layout is showing; the logo loads at once
     b = re.sub(r'<img (?![^>]*alt="LV Construction")', '<img loading="lazy" decoding="async" ', b)
     b = b.replace('<img loading="lazy" decoding="async" ', '<img decoding="async" ', 1)     # the first photo on a page is at the top: load it at once
-    b = re.sub(r'<a href="#"([^>]*)>(Text Tom: [^<]*)</a>', lambda mo: f'<a href="sms:+17242720182"{mo.group(1)}>{mo.group(2)}</a>', b)
+    b = re.sub(r'<a href="#"([^>]*)>(Text Schuyler: [^<]*)</a>', lambda mo: f'<a href="sms:+13104259095"{mo.group(1)}>{mo.group(2)}</a>', b)
     b = re.sub(r'<a href="#"([^>]*)>Download the one-pager</a>', lambda mo: f'<a href="{ONE_PAGER}"{mo.group(1)}>Download the one-pager</a>', b)
 
     if m:   # the phone layout is a second copy of the page: keep element ids unique
