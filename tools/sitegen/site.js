@@ -198,7 +198,7 @@
     var status = form.querySelector('.lvform-status'), button = form.querySelector('button[type="submit"]'), opened = Date.now();
     var INBOX = 'admin@lvllc.com';
     var LABELS = [['name', 'Name'], ['company', 'Company'], ['email', 'Email'], ['phone', 'Phone'], ['address', 'Project address'], ['units', 'Approximate units'], ['stage', 'Stage'], ['link', 'Plan set']];
-    var FALLBACK = 'Your email program should have opened with your note, addressed to <a href="mailto:' + INBOX + '">' + INBOX + '</a>. Press send there. If nothing opened, email that address or call Schuyler at <a href="tel:+13104259095">(310) 425-9095</a>.';
+    var FALLBACK = 'Your email program should have opened with your note, addressed to <a href="mailto:' + INBOX + '">' + INBOX + '</a>. Press send there. If nothing opened, email that address.';
     /* Until the site can send email itself, the note goes out from the visitor's own email program. */
     function byEmail(data) {
       var lines = [], i, body, url;

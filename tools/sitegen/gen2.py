@@ -323,11 +323,7 @@ def tabs(m, items):
 # =================================================================== ADDED 19 NOV: partnership, what we build, awarded work, Six Peak
 SIXPEAK = 'https://www.sixpeakcapital.com/'
 BD_EMAIL = 'sfd@sixpeakcapital.com'
-BD_PHONE = ('+13104259095', '(310) 425-9095')      # Schuyler's cell, the only number shown (Chris, 22 Dec)
-
-def phone():
-    return f'<a href="tel:{BD_PHONE[0]}" style="color: #A84A15; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{BD_PHONE[1]}</a>'
-
+# No phone number is shown anywhere on the site (Chris, 22 Dec 2026). Visitors reach LV through the contact form or by email.
 def mail(addr):
     return f'<a href="mailto:{addr}" style="color: #A84A15; font-weight: 600; text-decoration: underline; text-underline-offset: 3px">{addr}</a>'
 
@@ -598,7 +594,7 @@ def page_contact(m):
     ph = (f'<div style="width: 96px; height: 96px; flex: none; background: #E2E7F0; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 12px; line-height: 1.3; color: {MU}; padding: 8px; box-sizing: border-box">[Photo: Schuyler Dietz]</div>')
     card = (f'<div style="display: flex; gap: 18px; align-items: center">{ph}<div><div style="font-family: {DISP}; font-weight: 600; font-size: 24px; color: {TX}">Schuyler Dietz</div>'
             f'<div style="font-size: 16px; color: {MU}">Business Development</div></div></div>'
-            f'<div style="margin-top: 18px; font-size: 17px; line-height: 1.8; color: {TX}"><div>{phone()}</div><div>{mail(BD_EMAIL)}</div></div>'
+            f'<div style="margin-top: 18px; font-size: 17px; line-height: 1.8; color: {TX}"><div>{mail(BD_EMAIL)}</div></div>'
             f'<div style="margin-top: 18px">{btn(t, m, "Book a call", primary=False, full=m)}</div>')
     nx = [('Schuyler replies', 'By phone or email.'), ('If you sent a set', 'You get our number: total, per square foot and per unit, what we assumed, and the places it can move.'),
           ('No strings', 'It is free, and it is not a bid.')]

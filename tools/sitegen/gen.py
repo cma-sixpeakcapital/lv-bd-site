@@ -329,7 +329,7 @@ def bd(t, m, bg=None):
           f'justify-content: center; text-align: center; font-size: 12px; line-height: 1.3; color: {t["muted"]}; padding: 8px; box-sizing: border-box">[Photo: Schuyler Dietz]</div>')
     who = (f'<div><div style="font-family: {DISP}; font-weight: 600; font-size: {px(m,24,21)}px; color: {t["text"]}">Schuyler Dietz</div>'
            f'<div style="font-size: 16px; color: {t["muted"]}">Business Development</div>'
-           f'<div style="margin-top: 8px; font-size: 16px; color: {t["text"]}"><a href="tel:+13104259095" style="color: {t["text"]}; text-decoration: underline; text-underline-offset: 3px">(310) 425-9095</a> | <a href="mailto:sfd@sixpeakcapital.com" style="color: {t["text"]}; text-decoration: underline; text-underline-offset: 3px">sfd@sixpeakcapital.com</a></div></div>')
+           f'<div style="margin-top: 8px; font-size: 16px; color: {t["text"]}"><a href="mailto:sfd@sixpeakcapital.com" style="color: {t["text"]}; text-decoration: underline; text-underline-offset: 3px">sfd@sixpeakcapital.com</a></div></div>')
     btns = f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "Book a call", full=m)}{btn(t, m, "Send a plan set", primary=False, full=m)}</div>'
     head = (f'{eyebrow(t, "Talk to us")}<div style="height: 14px"></div>{h2(t, m, "One call with Schuyler is the fastest way to a number.", 640)}'
             f'<div style="height: 14px"></div>{lead(t, m, "No presentation and no pitch deck. Tell us what you are building and where it stands.", 560)}')
@@ -429,7 +429,7 @@ def selector(t, m):
     return f'<div>{lab}<div style="{br}display: flex; flex-wrap: wrap; gap: {gap}">{chips}</div></div>'
 
 def cta_pkg(t, m):
-    return (f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "Get the full breakdown", full=m)}{btn(t, m, "Text Schuyler: (310) 425-9095", primary=False, full=m)}</div>')
+    return (f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "Get the full breakdown", full=m)}</div>')
 
 def hero_pkg(t, m):
     k = t['k']

@@ -117,7 +117,7 @@ def contact():
             return jsonify(ok=ok, error=error), status
         # a browser with scripts off posts the form directly
         line = ("Thank you. We have your note." if ok else
-                "This did not send. Please email admin@lvllc.com or call Schuyler at (310) 425-9095.")
+                "This did not send. Please email admin@lvllc.com.")
         return Response(f'<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                         f'<title>LV Construction</title><body style="font-family: system-ui, sans-serif; padding: 48px 24px; color: #0B1833">'
                         f'<p style="font-size: 20px">{line}</p><p><a href="/contact" style="color: #A84A15">Back to the contact page</a></p>', status=status, mimetype="text/html")
@@ -140,7 +140,7 @@ def contact():
 
     ip = (request.headers.get("X-Forwarded-For", request.remote_addr or "").split(",")[0]).strip()
     if _too_many(ip):
-        return reply(False, 429, "Too many notes from this connection. Please call Schuyler.")
+        return reply(False, 429, "Too many notes from this connection. Please email admin@lvllc.com.")
 
     lines = [f"{label}: {data[key]}" for key, label, _cap in FIELDS if key != "message" and data[key]]
     text = ("\n".join(lines) + "\n\n" + (data["message"] or "(no note)")
