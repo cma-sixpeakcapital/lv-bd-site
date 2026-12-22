@@ -9,15 +9,15 @@ The pages approved as mockups on 18 and 19 November 2026 ("Light editorial", ban
 | Page | Address |
 |---|---|
 | Homepage | `/` |
-| Package landing page | `/package` |
-| How we price | `/how-we-price` |
-| ROM to GMP | `/rom-to-gmp` |
+| How we price (with the four stages from ROM to GMP) | `/how-we-price` |
 | Projects | `/projects` |
 | Project pages, one per completed building | `/projects/berryman-1`, `/projects/berryman-2`, `/projects/reading`, `/projects/wilton`, `/projects/venice`, `/projects/oxford`, `/projects/kenmore`, `/projects/bonner` |
 | Affordable housing | `/affordable-housing` |
 | Team | `/team` |
 | Contact us | `/contact` |
 | Subcontractors | `/subcontractors` |
+
+On 22 December 2026 (Chris's website updates document) the package page was removed and the ROM to GMP page was combined into How we price. `/package` now redirects to `/contact` and `/rom-to-gmp` to `/how-we-price` (`MOVED` in `app.py`). The old page functions `page_pkg` and `page_gmp` are still in the generator, unused. The site has no sitemap file.
 
 ## How it is put together
 
@@ -35,9 +35,8 @@ Each page carries two layouts: desktop from 900px wide, phone below. Between 900
 - Any address other than lvllc.com is kept out of search engines (`X-Robots-Tag: noindex` and a disallow-all `robots.txt`).
 - The contact form posts to `/api/contact` in `app.py`. The site cannot send email until the settings under "Contact form" below are filled in. Until then, pressing Send opens the visitor's own email program with the note filled in and addressed to admin@lvllc.com (Chris, 22 December 2026), the address the previous site used.
 - Moving parts (counting figures, the seven-step graphic on the homepage, the ROM to GMP explainer player, the project map and its filter tabs) are in `tools/sitegen/site.js` and `tools/sitegen/extra.css`. The map uses Leaflet (in `static/site/vendor/`) with OpenStreetMap tiles; pin positions are in `GEO` in `gen2.py`.
-- The wording on the site went live on 22 December 2026 to be changed as comments come in (Chris). That includes the bidding wording, the seven steps and the one-page ROM to GMP PDF.
+- The wording on the site went live on 22 December 2026 to be changed as comments come in (Chris). That includes the bidding wording and the seven steps. The one-page ROM to GMP PDF is still in `static/site/docs/` but no page links to it, and the explainer animation is no longer shown.
 - Text in [square brackets] is content still to come. One is left: a photo of Albert Wolfe.
-- The address of the package landing page (`/package`) is a working name. Settle it before it is printed in any letter.
 
 ## Still to do
 

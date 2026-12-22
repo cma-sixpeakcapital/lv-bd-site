@@ -164,11 +164,8 @@ ONE_LINE = 'A ROM is a budget. A GMP is a guarantee. The guarantee takes hard bi
 def explainer(t, m, compact=False, marker=False, bg=None, title='When does a construction number become a guarantee?'):
     head = (f'{eyebrow(t, "ROM to GMP")}<div style="height: 14px"></div>{h2(t, m, title)}<div style="height: 16px"></div>'
             + lead(t, m, 'A project is priced again and again on the way to construction. Only the last number is guaranteed.'))
-    close = (f'<div style="margin-top: {px(m,48,32)}px; display: flex; flex-wrap: wrap; gap: 24px; align-items: center; justify-content: space-between; '
-             f'border-top: 1px solid {t["border"]}; padding-top: {px(m,32,24)}px">'
-             f'<div style="font-family: {DISP}; font-weight: 600; font-size: {px(m,26,21)}px; line-height: 1.25; color: {t["text"]}; max-width: 720px">{ONE_LINE}</div>'
-             f'<a href="#" style="display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 24px; border: 1.5px solid {t["text"]}; color: {t["text"]}; '
-             f'font-weight: 600; font-size: 17px; border-radius: {t["rb"]}px; text-decoration: none; box-sizing: border-box">{icon(IC_PLAY, t["text"], 22)}Watch the one-minute explainer</a></div>')
+    close = (f'<div style="margin-top: {px(m,48,32)}px; border-top: 1px solid {t["border"]}; padding-top: {px(m,32,24)}px">'
+             f'<div style="font-family: {DISP}; font-weight: 600; font-size: {px(m,26,21)}px; line-height: 1.25; text-wrap: balance; text-align: center; color: {t["text"]}; max-width: 820px; margin: 0 auto">{ONE_LINE}</div></div>')
     body = f'{head}<div style="height: {px(m,48,28)}px"></div>{stages(t, m, compact, marker)}{"" if compact else close}'
     return sec(t, m, body, bg=bg)
 
@@ -357,7 +354,7 @@ def footer(t, m, disclaimer=False):
     lines = (f'<div style="font-size: 14px; line-height: 1.7; color: {col}"><div style="font-weight: 600">LV Construction | A <a href="https://www.sixpeakcapital.com/" style="color: {col}; text-decoration: underline; text-underline-offset: 3px">Six Peak Capital</a> Company</div>'
              f'<div>CSLB Class B #1043604 and #1143510</div><div>560 Riverdale Dr, Glendale, CA 91204</div></div>')
     links = ''.join(f'<a href="#" style="display: inline-flex; align-items: center; min-height: 44px; font-size: 15px; color: {col}; text-decoration: underline; text-underline-offset: 4px">{l}</a>'
-                    for l in ['How we price', 'ROM to GMP', 'Projects', 'Affordable housing', 'Team', 'Subcontractors', 'Contact us'])
+                    for l in ['How we price', 'Projects', 'Affordable housing', 'Team', 'Subcontractors', 'Contact us'])
     disc = (f'<div style="margin-top: 28px; padding-top: 20px; border-top: 1px solid {t["border"] if k != "C" else "rgba(191,199,218,0.18)"}; font-size: 13px; line-height: 1.6; color: {col}; max-width: 860px">{DISCLAIMER}</div>'
             if disclaimer else '')
     inner = (f'<div style="display: flex; flex-wrap: wrap; gap: {px(m,48,24)}px; justify-content: space-between; align-items: flex-start">'
@@ -367,15 +364,17 @@ def footer(t, m, disclaimer=False):
     return f'<footer style="background: {t["foot"]}; {rule}padding: {px(m,56,40)}px 0">{wrap(m, inner)}</footer>'
 
 # ------------------------------------------------------------------ home heroes
-H1_HOME = 'We price your building from what ours actually cost.'
-SUB_HOME = ('LV Construction is the building arm of Six Peak Capital. We learned these numbers as the owner paying the bills, '
-            'and we estimate from subcontracts we have bought out on our own buildings.')
+H1_HOME = 'We build for you the way we build for ourselves.'
+SUB_HOME = ("LV Construction began as Six Peak Capital's in-house general contractor and has grown into LA's largest third-party and affordable housing builder.* "
+            "We price your project using real costs from subcontracts we've already bought out.")
+# The footnote to the asterisk above. Chris, 22 Dec 2026 (website updates document).
+NOTE_HOME = '*Counted by number of units actively under construction in the City of Los Angeles as of December 2026.'
 
 def h1(t, m, text, d=64, p=38, mw=860):
     return (f'<h1 style="margin: 0; font-family: {DISP}; font-weight: 600; font-size: {px(m,d,p)}px; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; color: {t["text"]}; max-width: {mw}px">{text}</h1>')
 
 def cta_home(t, m):
-    return (f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "How we price", full=m)}{btn(t, m, "Received a package from us?", primary=False, full=m)}</div>')
+    return (f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "How we price", full=m)}{btn(t, m, "Contact us", primary=False, full=m)}</div>')
 
 def hero_home(t, m):
     k = t['k']
@@ -393,7 +392,8 @@ def hero_home(t, m):
                f'<div style="display: grid; grid-template-columns: {px(m,"minmax(0, 1fr) auto","minmax(0, 1fr)")}; gap: {px(m,48,24)}px; align-items: end">'
                f'{lead(t, m, SUB_HOME, 520)}{cta_home(t, m)}</div>')
         photo = (f'<figure style="margin: {px(m,64,36)}px 0 0"><img src="{BLOB["berry"]}" alt="Berryman I at dusk" style="display: block; width: 100%; aspect-ratio: {px(m,"21 / 9","4 / 3")}; object-fit: cover">'
-                 f'<figcaption style="margin-top: 12px; font-size: 14px; color: {t["muted"]}">Berryman I, Mar Vista. 156 leasable units. Developed by Six Peak, built by LV, delivered 2025.</figcaption></figure>')
+                 f'<figcaption style="margin-top: 12px; font-size: 14px; line-height: 1.5; color: {t["muted"]}"><span style="display: block; color: {t["text"]}">{NOTE_HOME}</span>'
+                 f'<span style="display: block; margin-top: 4px">Berryman I, Mar Vista. 156 leasable units. Developed by Six Peak, built by LV, delivered 2025.</span></figcaption></figure>')
         return sec(t, m, top + photo, pt=px(m, 88, 44), pb=0)
     left = (f'<div>{eb}<div style="height: 20px"></div>{h1(t, m, H1_HOME, d=56, p=36, mw=560)}<div style="height: 20px"></div>{lead(t, m, SUB_HOME, 520)}'
             f'<div style="height: 30px"></div>{cta_home(t, m)}</div>')

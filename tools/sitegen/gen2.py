@@ -19,7 +19,7 @@ gen.BLOB.update({'team_' + k: '/_blob/' + v for k, v in {'alex-rodriguez': 'ffa4
 B = gen.BLOB
 t = gen.T['B']
 TX, MU, BD, EB = t['text'], t['muted'], t['border'], t['eyebrow']
-NAV = [('How we price', 'price', 'HowWePrice'), ('ROM to GMP', 'gmp', 'RomToGmp'), ('Projects', 'projects', 'Projects'),
+NAV = [('How we price', 'price', 'HowWePrice'), ('Projects', 'projects', 'Projects'),
        ('Affordable housing', 'afford', 'Affordable'), ('Team', 'team', 'Team')]
 NAV_STYLE = 'B'          # the banner used on every page; A, B and C are drawn side by side on the Banner options board
 DENIM, SPACE, GHOST, GLOW = '#0B1833', '#1E2C44', '#F8F9F4', '#E8935A'
@@ -70,13 +70,13 @@ def nav(m, active=None, minimal=False, style=None):
         lg = f'<a href="{home}" aria-label="LV Construction, home" style="display: inline-flex; flex: none">{logo(t, m, h=px(m, 52, 38))}</a>'
         top = f'<div style="display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: {px(m, 92, 72)}px">{lg}{contact_btn(m, True)}</div>'
         tabs = ''
-        n = len(NAV)
+        n = len(NAV); r1 = 2 if n == 4 else 3      # links in the first row on a phone
         for i, (label, key, tg) in enumerate(NAV):
             on = key == active
-            span = (f'grid-column: span {2 if i < 3 else 3}; ' if m else 'flex: 1 1 auto; ')
+            span = (f'grid-column: span {3 if len(NAV) == 4 else (2 if i < 3 else 3)}; ' if m else 'flex: 1 1 auto; ')   # phone: four links sit two by two
             edge = 'border-right: 1px solid rgba(255,255,255,0.16); ' if (not m and i == n - 1) else ''
             sep = ('border-left: 1px solid rgba(255,255,255,0.16); ' if not m else
-                   ('border-left: 1px solid rgba(255,255,255,0.16); ' if i not in (0, 3) else '') + ('border-top: 1px solid rgba(255,255,255,0.16); ' if i >= 3 else ''))
+                   ('border-left: 1px solid rgba(255,255,255,0.16); ' if i not in (0, r1) else '') + ('border-top: 1px solid rgba(255,255,255,0.16); ' if i >= r1 else ''))
             tabs += (f'<a class="nvB" href="{target(tg, m)}"{cur(key)} style="{span}display: flex; align-items: center; justify-content: {px(m, "space-between", "center")}; gap: 10px; '
                      f'min-height: {px(m, 60, 48)}px; padding: 0 {px(m, 20, 6)}px; font-size: {px(m, 17, 15)}px; font-weight: 600; text-decoration: none; white-space: nowrap; '
                      f'box-sizing: border-box; {sep}{edge}color: #FFFFFF; background: {SPACE if on else "transparent"}; '
@@ -102,10 +102,9 @@ def nav(m, active=None, minimal=False, style=None):
                  f'<nav aria-label="Main" style="display: flex; gap: 30px">{links}</nav>{contact_btn(m, True)}</div>')
     return f'<header style="background: {DENIM}">{wrap(m, inner)}</header>'
 
-WIRE = {'How we price': 'HowWePrice', 'ROM to GMP': 'RomToGmp', 'Projects': 'Projects', 'All projects': 'Projects', 'Affordable housing': 'Affordable', 'Team': 'Team',
+WIRE = {'How we price': 'HowWePrice', 'Projects': 'Projects', 'All projects': 'Projects', 'Affordable housing': 'Affordable', 'Team': 'Team',
         'Subcontractors': 'Subs', 'Talk to Schuyler': 'Contact', 'Contact us': 'Contact', 'Book a call': 'Contact', 'Send a plan set': 'Contact', 'Get the full breakdown': 'Contact',
-        'Ask for the cost sheet': 'Contact', 'Received a package from us?': 'Package', 'Watch the one-minute explainer': 'RomToGmp',
-        'See when the number becomes a guarantee': 'RomToGmp'}
+        'Ask for the cost sheet': 'Contact'}
 
 def wire(body, m):
     """Point every button and text link at the artboard it leads to, so the canvas can be clicked through."""
@@ -186,10 +185,13 @@ def sample_rom(m):
             f'{hd("Budget by trade division")}{rows}<div style="height: 22px"></div>{hd("Clarifications")}{cl}</div>')
 
 def page_price(m):
-    cta = f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "Send a plan set", full=m)}{btn(t, m, "Received a package from us?", primary=False, full=m)}</div>'
+    # 22 Dec 2026 (Chris, website updates document): this page now also carries the four stages from the former ROM to GMP page.
+    # Order: introduction and cost library, four stages, behind the number, the process, what you receive. Nothing after that but the footer.
+    cta = f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "Send a plan set", full=m)}</div>'
     hero = page_hero(m, 'How we price', 'Priced from what we have actually paid, not from what someone estimated.',
                      'Every LV rough order of magnitude estimate starts with your drawings and prices each line from our own library of bought-out subcontract costs on Los Angeles multifamily projects. '
                      'One defensible number per line, with every assumption traced to a plan sheet.', cta, pb=px(m, 24, 8))
+    stg = sec(t, m, head(m, 'Four stages', gen.ONE_LINE, mw=980) + f'<div style="height: {px(m,40,24)}px"></div>{stage_rows(m)}', bg=t['bg2'])
     behind = sec(t, m, head(m, 'Behind the number', 'What stands behind every line') + f'<div style="height: {px(m,40,26)}px"></div>'
                  + grid(m, 3, ''.join(ruled(m, a, b) for a, b in BEHIND)))
     st = gen.steps(t, m, title='Four steps from plan set to number', bg=t['bg2'], eb='The process')
@@ -198,18 +200,7 @@ def page_price(m):
     receive = sec(t, m, head(m, 'What you receive', 'More than one number') + f'<div style="height: {px(m,40,26)}px"></div>'
                   + f'<div style="display: grid; grid-template-columns: {px(m,"minmax(0, 0.9fr) minmax(0, 1.1fr)","minmax(0, 1fr)")}; gap: {px(m,56,28)}px; align-items: start">'
                   + f'<ul style="list-style: none; margin: 0; padding: 0">{rec_list}</ul>{sample_rom(m)}</div>')
-    def chk(big, text):
-        return (f'<div style="border-top: 2px solid {TX}; padding-top: 20px"><div style="font-family: {DISP}; font-weight: 600; font-size: {px(m,52,38)}px; line-height: 1; letter-spacing: -0.02em; color: {RUST}">{cnt(big)}</div>'
-                f'<p style="margin: 14px 0 0; font-size: 18px; line-height: 1.5; color: {TX}; max-width: 440px">{text}</p></div>')
-    checked = sec(t, m, head(m, 'How it is checked', 'Tested against our own signed and bought-out jobs') + f'<div style="height: {px(m,40,26)}px"></div>'
-                  + grid(m, 2, chk('To the dollar', 'The library reproduces a signed $43M GMP through our full markup stack.')
-                         + chk('Within 4%', 'of projected final trade cost on two current projects more than 90% bought out.'), gap=56), bg=t['bg2'])
-    lis = ''.join(f'<li style="padding: 16px 0; border-top: 1px solid {BD}; font-size: {px(m,18,17)}px; line-height: 1.5; color: {TX}">{x}</li>' for x in CANNOT)
-    cannot = sec(t, m, head(m, 'Know its limits', 'What a ROM from a filed plan set cannot see',
-                            'A ROM is a hard-cost benchmark. It is not a guaranteed maximum price, a lump-sum bid or an offer.')
-                 + f'<div style="height: {px(m,32,20)}px"></div><ul style="list-style: none; margin: 0; padding: 0; max-width: 860px">{lis}</ul>'
-                 + f'<div style="margin-top: {px(m,28,20)}px">{textlink(t, "See when the number becomes a guarantee")}</div>')
-    return ''.join([nav(m, 'price'), hero, gen.counters(t, m), behind, st, receive, checked, cannot, gen.bd(t, m), gen.footer(t, m, True)])
+    return ''.join([nav(m, 'price'), hero, gen.counters(t, m), stg, behind, st, receive, gen.footer(t, m, True)])
 
 # =================================================================== ROM TO GMP
 STG = [('ROM', 'Rough order of magnitude', 'Built from early plans and our own bid history.', 'Use it to underwrite the deal. It is a budget, not a price.', 'No', 'no', '100%'),
@@ -351,7 +342,6 @@ PARTNER = [('One team from the first budget', 'Preconstruction, estimating, proj
 def partnership_static(m, bg=None):
     body = (head(m, 'How we work', 'Partnership, not competition.',
                  'We would rather be your builder from the first budget than one of several bids at the end. Bidding general contractors against each other can lower the number on paper and raise it in the field, through change orders and delay.')
-            + f'<p style="margin: 14px 0 0; max-width: 760px; font-size: {px(m,19,17)}px; line-height: 1.6; color: {TX}; font-weight: 600">We can bid your job against other general contractors, and we will if you ask. We do not think it is in your best interest.</p>'
             + f'<div style="height: {px(m,44,28)}px"></div>' + grid(m, 3, ''.join(ruled(m, a, b) for a, b in PARTNER), gap=40, mgap=24))
     return sec(t, m, body, bg=bg)
 
@@ -691,8 +681,7 @@ def partnership(m, bg=None):
           f'<h2 style="margin: 0; font-family: {DISP}; font-weight: 600; font-size: {px(m,44,30)}px; line-height: 1.1; letter-spacing: -0.01em; color: {GHOST}; max-width: 820px">Partnership, not competition.</h2>'
           f'<div style="height: 16px"></div>'
           f'<p style="margin: 0; font-size: {px(m,19,17)}px; line-height: 1.55; color: #BFC7DA; max-width: 720px">We would rather be your builder from the first budget than one of several bids at the end. '
-          f'Bidding general contractors against each other can lower the number on paper and raise it in the field, through change orders and delay.</p>'
-          f'<p style="margin: 14px 0 0; max-width: 760px; font-size: {px(m,19,17)}px; line-height: 1.6; color: {GHOST}; font-weight: 600">We can bid your job against other general contractors, and we will if you ask. We do not think it is in your best interest.</p>')
+          f'Bidding general contractors against each other can lower the number on paper and raise it in the field, through change orders and delay.</p>')
     sub = (f'<div style="margin-top: {px(m,56,36)}px; padding-top: 20px; border-top: 1px solid rgba(191,199,218,0.28); display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: baseline">'
            f'{eyebrow(t, "Seven steps, from first call to keys", GLOW)}<div style="font-size: 14px; color: #BFC7DA">Select a step to read it.</div></div>'
            f'<div style="height: {px(m,28,20)}px"></div>')
@@ -831,7 +820,8 @@ def page_banner(m):
               f'<div style="display: flex; gap: 30px; align-items: flex-start">{frames}</div></div></div>')
     return top + rows + phones
 
-PAGES = [('Home', 'Homepage', page_home), ('Package', 'Package landing page', page_pkg), ('HowWePrice', 'How we price', page_price), ('RomToGmp', 'ROM to GMP', page_gmp),
+# The package page and the standalone ROM to GMP page were removed on 22 Dec 2026 (Chris). page_pkg and page_gmp are kept above, unused.
+PAGES = [('Home', 'Homepage', page_home), ('HowWePrice', 'How we price', page_price),
          ('Projects', 'Projects', page_projects), *[('Project_' + slug, 'Project page (' + BUILT[slug]['name'] + ')', project_page(slug)) for slug in BUILT], ('Affordable', 'Affordable housing', page_afford),
          ('Team', 'Team', page_team), ('Contact', 'Contact us', page_contact), ('Subs', 'Subcontractors', page_subs)]
 BOARDS = []

@@ -29,12 +29,8 @@ import gen, gen2
 PAGES = {
     'Home': ('/', 'index.html', 'LV Construction | Los Angeles general contractor',
              'LV Construction builds wood-frame apartment and tax credit housing in Los Angeles, and prices your building from what its own buildings cost.'),
-    'Package': ('/package', 'package.html', 'The number in your envelope | LV Construction',
-                'How the number LV Construction sent you was built, what it is and is not, and how to get the full breakdown.'),
     'HowWePrice': ('/how-we-price', 'how-we-price.html', 'How we price | LV Construction',
-                   'LV Construction estimates from subcontracts it has bought out on its own buildings: the bid library, the process and what you receive.'),
-    'RomToGmp': ('/rom-to-gmp', 'rom-to-gmp.html', 'ROM to GMP: when a construction number becomes a guarantee | LV Construction',
-                 'A ROM is a budget. A GMP is a guarantee. The guarantee takes hard bids and a verified start date.'),
+                   'LV Construction estimates from subcontracts it has bought out on its own buildings: the cost library, the four stages from ROM to GMP, the process and what you receive.'),
     'Projects': ('/projects', 'projects.html', 'Projects | LV Construction',
                  'Wood-frame apartment buildings in the City of Los Angeles: completed, under construction and awarded.'),
     'Affordable': ('/affordable-housing', 'affordable-housing.html', 'Affordable housing | LV Construction',

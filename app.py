@@ -8,7 +8,7 @@ import re
 import time
 import urllib.request
 
-from flask import Flask, Response, jsonify, request, send_from_directory
+from flask import Flask, Response, jsonify, request, send_from_directory, redirect
 
 app = Flask(__name__)
 SITE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
@@ -16,14 +16,18 @@ SITE_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site")
 # route -> file in site/
 PAGES = {
     "": "index.html",
-    "package": "package.html",
     "how-we-price": "how-we-price.html",
-    "rom-to-gmp": "rom-to-gmp.html",
     "projects": "projects.html",
     "affordable-housing": "affordable-housing.html",
     "team": "team.html",
     "contact": "contact.html",
     "subcontractors": "subcontractors.html",
+}
+
+# Pages that were removed on 22 December 2026. Old links and printed addresses still land somewhere useful.
+MOVED = {
+    "rom-to-gmp": "/how-we-price",   # combined into How we price
+    "package": "/contact",           # the package page was removed
 }
 
 # Only these hosts may be listed by search engines. Any other address
@@ -39,6 +43,8 @@ def is_live_host():
 @app.route("/<path:path>")
 def page(path):
     key = path.strip("/")
+    if key in MOVED:
+        return redirect(MOVED[key], code=301)
     name = PAGES.get(key)
     if name is None and re.fullmatch(r"projects/[a-z0-9-]+", key):
         # one page per completed building: /projects/<name> is site/projects-<name>.html
