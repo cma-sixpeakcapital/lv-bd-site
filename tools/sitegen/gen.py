@@ -172,7 +172,7 @@ def explainer(t, m, compact=False, marker=False, bg=None, title='When does a con
 # ------------------------------------------------------------------ library counters
 COUNTERS = [('$270M', 'of Los Angeles multifamily work in the cost library'), ('413', 'bought-out trade lines'),
             ('33', 'trades'), ('16', 'projects, completed and in construction')]
-ASOF = 'Cost library as of 1 December 2026. Updated monthly from new buyouts.'
+ASOF = 'Cost library as of 1 December 2026.'
 
 def counters(t, m):
     k = t['k']
@@ -332,7 +332,7 @@ def bd(t, m, bg=None):
            f'<div style="margin-top: 8px; font-size: 16px; color: {t["text"]}"><a href="mailto:sfd@sixpeakcapital.com" style="color: {t["text"]}; text-decoration: underline; text-underline-offset: 3px">sfd@sixpeakcapital.com</a></div></div>')
     btns = f'<div style="display: flex; flex-wrap: wrap; gap: 14px">{btn(t, m, "Book a call", full=m)}{btn(t, m, "Send a plan set", primary=False, full=m)}</div>'
     head = (f'{eyebrow(t, "Talk to us")}<div style="height: 14px"></div>{h2(t, m, "One call with Schuyler is the fastest way to a number.", 640)}'
-            f'<div style="height: 14px"></div>{lead(t, m, "No presentation and no pitch deck. Tell us what you are building and where it stands.", 560)}')
+            f'<div style="height: 14px"></div>{lead(t, m, "We look forward to hearing from you.", 560)}')
     card = f'<div style="display: flex; gap: {px(m,24,16)}px; align-items: center">{ph}{who}</div><div style="height: 24px"></div>{btns}'
     if k == 'B':
         inner = (f'<div style="border-top: 2px solid {t["text"]}; padding-top: {px(m,40,28)}px; display: grid; grid-template-columns: repeat({px(m,2,1)}, minmax(0, 1fr)); gap: {px(m,64,28)}px; align-items: start">'
@@ -365,7 +365,7 @@ def footer(t, m, disclaimer=False):
 
 # ------------------------------------------------------------------ home heroes
 H1_HOME = 'We build for you the way we build for ourselves.'
-SUB_HOME = ("LV Construction began as Six Peak Capital's in-house general contractor and has grown into LA's largest third-party and affordable housing builder.* "
+SUB_HOME = ("LV Construction began as Six Peak Capital's in-house general contractor and has grown into <strong style='font-weight: 700; color: #0B1833'>LA's largest third-party and affordable housing builder.</strong>* "
             "We price your project using real costs from subcontracts we've already bought out.")
 # The footnote to the asterisk above. Chris, 22 Dec 2026 (website updates document).
 NOTE_HOME = '*Counted by number of units actively under construction in the City of Los Angeles as of December 2026.'
@@ -392,8 +392,8 @@ def hero_home(t, m):
                f'<div style="display: grid; grid-template-columns: {px(m,"minmax(0, 1fr) auto","minmax(0, 1fr)")}; gap: {px(m,48,24)}px; align-items: end">'
                f'{lead(t, m, SUB_HOME, 520)}{cta_home(t, m)}</div>')
         photo = (f'<figure style="margin: {px(m,64,36)}px 0 0"><img src="{BLOB["berry"]}" alt="Berryman I at dusk" style="display: block; width: 100%; aspect-ratio: {px(m,"21 / 9","4 / 3")}; object-fit: cover">'
-                 f'<figcaption style="margin-top: 12px; font-size: 14px; line-height: 1.5; color: {t["muted"]}"><span style="display: block; color: {t["text"]}">{NOTE_HOME}</span>'
-                 f'<span style="display: block; margin-top: 4px">Berryman I, Mar Vista. 156 leasable units. Developed by Six Peak, built by LV, delivered 2025.</span></figcaption></figure>')
+                 f'<figcaption style="margin-top: 12px; font-size: 14px; line-height: 1.5; color: {t["muted"]}"><span style="display: block">Berryman I, Mar Vista. 156 leasable units. Developed by Six Peak, built by LV, delivered 2025.</span>'
+                 f'<span style="display: block; margin-top: 4px; color: {t["text"]}">{NOTE_HOME}</span></figcaption></figure>')
         return sec(t, m, top + photo, pt=px(m, 88, 44), pb=0)
     left = (f'<div>{eb}<div style="height: 20px"></div>{h1(t, m, H1_HOME, d=56, p=36, mw=560)}<div style="height: 20px"></div>{lead(t, m, SUB_HOME, 520)}'
             f'<div style="height: 30px"></div>{cta_home(t, m)}</div>')

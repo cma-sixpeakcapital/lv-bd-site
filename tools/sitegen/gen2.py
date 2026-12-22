@@ -276,11 +276,11 @@ DONE = [('Berryman I', 'Mar Vista', '156', '82,700', '2025', 'berry', 'Berryman 
         ('Oxford', 'East Hollywood', '141', '66,500', '2022', 'oxford2', 'Oxford, a seven-story building seen from above'),
         ('Kenmore', 'East Hollywood', '29', '12,000', '2021', 'kenmore', 'Kenmore, a three-story white and dark green building seen from the street'),
         ('Bonner', 'North Hollywood', '31', '12,000', '2020', 'bonner', 'Bonner, a white four-story building seen from above, with the valley behind it')]
-UC = [('2859 Francis Ave', 'Koreatown', '4% tax credit', '232', 'Mar 2029'), ('9033 Ramsgate Ave', 'Westchester', 'Market rate', '116', 'Sep 2027'),
+UC = [('2859 Francis Ave', 'Koreatown', '4% tax credit', '232', 'Mar 2029'), ('9033 Ramsgate Ave', 'Westchester', 'ED1', '116', 'Sep 2027'),   # Chris, 22 Dec 2026: Ramsgate and Troost are ED1, not tax credit and not market rate
       ('11143 Acama St', 'Studio City', '4% tax credit', '131', 'Q2 2029'), ('5365 Crenshaw Blvd', 'South Los Angeles', 'Market rate', '48', 'Dec 2026'),
       ('10953 Whipple St', 'North Hollywood', '4% tax credit', '91', 'Q4 2027'), ('5150 Riverton / 5151 Denny', 'North Hollywood', '4% tax credit', '80', 'Feb 2028'),
       ('11218 Califa St', 'North Hollywood', '4% tax credit', '76', 'Q4 2027'), ('5655 Lexington Ave', 'Hollywood', '4% tax credit', '67', 'Feb 2028'),
-      ('5614 Troost Ave', 'Valley Village', 'Market rate', '75', 'Q3 2028'),
+      ('5614 Troost Ave', 'Valley Village', 'ED1', '75', 'Q3 2028'),
       ('1172 Nelrose Ave', 'Venice', 'Market rate', '11', 'May 2027')]
 
 def done_card(m, p, ratio='3 / 2'):
@@ -713,13 +713,13 @@ GEO = {'Berryman I': (34.00081, -118.41519), 'Berryman II': (34.00058, -118.4146
        '11143 Acama St': (34.14627, -118.37346), '5365 Crenshaw Blvd': (33.99352, -118.33111), '10953 Whipple St': (34.14815, -118.36883),
        '5150 Riverton / 5151 Denny': (34.16396, -118.36490), '11218 Califa St': (34.17752, -118.37518), '5655 Lexington Ave': (34.09286, -118.31236),
        '5614 Troost Ave': (34.17250, -118.38653), '1172 Nelrose Ave': (33.99386, -118.45076), '8350 Reseda Blvd': (34.22177, -118.53598)}
-FILTERS = [('all', 'All'), ('done', 'Completed'), ('uc', 'Under construction'), ('aw', 'Awarded'), ('mr', 'Market rate'), ('tc', 'Tax credit')]
+FILTERS = [('all', 'All'), ('done', 'Completed'), ('uc', 'Under construction'), ('aw', 'Awarded'), ('mr', 'Market rate and ED1'), ('tc', 'Tax credit')]
 
 def pins():
     out = []
     def add(name, hood, line, status, prog):
         la, lo = GEO[name]
-        out.append({'n': name, 'h': hood, 'l': line, 's': status, 'p': {'Market rate': 'mr', '4% tax credit': 'tc'}.get(prog, ''), 'la': la, 'lo': lo})
+        out.append({'n': name, 'h': hood, 'l': line, 's': status, 'p': {'Market rate': 'mr', 'ED1': 'mr', '4% tax credit': 'tc'}.get(prog, ''), 'la': la, 'lo': lo})
     for name, hood, u, sf, yr, key, alt in DONE:
         add(name, hood, f'{u} leasable units | Delivered {yr}', 'done', 'Market rate')
         out[-1]['u'] = target('Project_' + SLUG[name], False)
