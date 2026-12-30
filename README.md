@@ -65,3 +65,9 @@ Notes sent from any address other than lvllc.com carry "[Draft site test]" in th
 ## Project photo galleries
 
 Each completed-building page shows 10 to 14 photos, grouped as the building, shared spaces and apartments, with a full-screen viewer (arrows, arrow keys, swipe). The list and the sizing script are in `tools/project_photos/` (see its README). The viewer is in `tools/sitegen/site.js` and `extra.css`.
+
+## Share previews and search engines
+
+Every page carries a title, summary and a 1200 by 630 picture for link previews (`static/site/img/share/`), plus its full address. The homepage carries the company's details for search engines. `/sitemap.xml` lists the pages and is written at each build; `/robots.txt` points to it on lvllc.com only. All of it is set in `tools/sitegen/build_site.py` (`SHARE`, `COMPANY`, `SITE`). The preview site still tells search engines to stay out.
+
+The homepage's Track record section shows one photo of each finished building (`track_record()` and `HOME_ROWS` in `tools/sitegen/gen2.py`).

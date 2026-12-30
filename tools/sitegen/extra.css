@@ -167,6 +167,7 @@
 @media (hover: hover) { .lv a.lbx:hover img { transform: scale(1.025); } }
 .lvlb { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; background: rgba(11, 24, 51, 0.96); color: #F8F9F4; overflow: hidden; }
 .lvlb[open] { display: grid; grid-template-columns: 88px minmax(0, 1fr) 88px; align-items: center; }
+.lvlb:focus { outline: none; }
 .lvlb::backdrop { background: rgba(11, 24, 51, 0.96); }
 .lvlb-f { margin: 0; grid-column: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; height: 100%; padding: 56px 0 20px; box-sizing: border-box; min-height: 0; }
 .lvlb-i { display: block; max-width: 100%; max-height: calc(100vh - 130px); max-height: calc(100dvh - 130px); width: auto; height: auto; object-fit: contain; min-height: 0; }
@@ -185,3 +186,8 @@
   .lvlb-i { max-height: calc(100dvh - 200px); }
 }
 @media (prefers-reduced-motion: reduce) { .lv a.lbx img { transition: none; } }
+
+/* Homepage: the finished-building photos. */
+.lv a.ptile .ptile-i img { transition: transform 0.35s ease; }
+@media (hover: hover) { .lv a.ptile:hover .ptile-i img { transform: scale(1.03); } .lv a.ptile:hover .ptile-n { text-decoration: underline; text-underline-offset: 4px; } }
+@media (prefers-reduced-motion: reduce) { .lv a.ptile .ptile-i img { transition: none; } }

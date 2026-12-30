@@ -162,8 +162,14 @@ def contact():
 
 @app.route("/robots.txt")
 def robots():
-    body = "User-agent: *\nAllow: /\n" if is_live_host() else "User-agent: *\nDisallow: /\n"
+    body = "User-agent: *\nAllow: /\n\nSitemap: https://lvllc.com/sitemap.xml\n" if is_live_host() else "User-agent: *\nDisallow: /\n"
     return Response(body, mimetype="text/plain")
+
+
+@app.route("/sitemap.xml")
+def sitemap():
+    # the list of pages for search engines, written by tools/sitegen/build_site.py
+    return send_from_directory(SITE_DIR, "sitemap.xml", mimetype="application/xml")
 
 
 @app.route("/favicon.ico")

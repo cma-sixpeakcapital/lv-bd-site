@@ -235,6 +235,7 @@
     var d = document.createElement('dialog');
     d.className = 'lvlb';
     d.setAttribute('aria-label', 'Photo viewer');
+    d.tabIndex = -1;     /* the viewer itself takes the focus when it opens, so no button is ringed until the Tab key is used */
     var svg = function (path) { return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>'; };
     d.innerHTML = '<button type="button" class="lvlb-x" aria-label="Close the photo viewer">' + svg('M5 5l14 14M19 5L5 19') + '</button>'
       + '<button type="button" class="lvlb-p" aria-label="Previous photo">' + svg('M15 4l-8 8 8 8') + '</button>'
@@ -286,6 +287,7 @@
         lbShow(i);
         document.documentElement.style.overflow = 'hidden';
         lbBox.showModal();
+        lbBox.focus();
       });
     });
   }

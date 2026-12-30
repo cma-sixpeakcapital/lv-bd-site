@@ -852,8 +852,46 @@ def _pcard(t_, m, p, ratio='4 / 3', big=False):
 gen.pcard = _pcard      # the homepage's building cards lead to their project pages
 
 # =================================================================== HOME + PACKAGE (round 1 B, corrected)
+# ------------------------------------------------------------------ homepage: the eight finished buildings
+HOME_ROWS = [[('berryman-1', 'berryman-1-01'), ('oxford', 'oxford-01')],
+             [('bonner', 'bonner-01'), ('berryman-2', 'berryman-2-01'), ('wilton', 'wilton-01')],
+             [('venice', 'venice-01'), ('reading', 'reading-01'), ('kenmore', 'kenmore-01')]]
+
+def _gphoto(slug, f):
+    return next(i for _, items in GALLERY[slug] for i in items if i['f'] == f)
+
+def track_record(m, bg=None):
+    """Track record on the homepage: one photo of each finished building, each leading to that building's page."""
+    done = {SLUG[d[0]]: d for d in DONE}
+    def tile(slug, f, share, phone=False):
+        it, (name, hood, u, sf, yr, _, _) = _gphoto(slug, f), done[slug]
+        big, mid = GIMG + it['f'] + '.jpg', GIMG + it['f'] + '-m.jpg'
+        shape = 'aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 62%' if phone else f'aspect-ratio: {it["w"]} / {it["h"]}; object-fit: cover'
+        flex = '' if phone else f'flex: {_ar(it):.4f} 1 0; min-width: 0; '
+        return (f'<a class="ptile" href="#" data-proj="{slug}" style="{flex}display: block; text-decoration: none; color: {TX}">'
+                f'<span class="ptile-i" style="display: block; overflow: hidden; background: #E2E7F0"><img src="{mid}" srcset="{mid} {it["mw"]}w, {big} {it["w"]}w" sizes="{share:.0f}px" '
+                f'width="{it["w"]}" height="{it["h"]}" alt="{it["alt"]}" style="display: block; width: 100%; height: auto; {shape}"></span>'
+                f'<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: {px(phone,12,8)}px">'
+                f'<span class="ptile-n" style="font-family: {DISP}; font-weight: 600; font-size: {px(phone,22,17)}px; line-height: 1.2; color: {TX}">{name}</span>'
+                f'<span style="font-size: {px(phone,15,13)}px; color: {MU}; font-variant-numeric: tabular-nums" aria-label="Delivered {yr}">{yr}</span></span>'
+                f'<span style="display: block; margin-top: 2px; font-size: {px(phone,15,13)}px; line-height: 1.4; color: {MU}">{hood} | {u} leasable units</span></a>')
+    if m:
+        tiles = ''.join(tile(slug, f, 180, True) for row in HOME_ROWS for slug, f in row)
+        grid = f'<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px">{tiles}</div>'
+    else:
+        grid = ''
+        for row in HOME_ROWS:
+            tot = sum(_ar(_gphoto(slug, f)) for slug, f in row)
+            grid += (f'<div style="display: flex; gap: 20px; align-items: flex-start; margin-top: {0 if row is HOME_ROWS[0] else 36}px">'
+                     + ''.join(tile(slug, f, GAL_W * _ar(_gphoto(slug, f)) / tot) for slug, f in row) + '</div>')
+    hd = (f'{eyebrow(t, "Track record")}<div style="height: 14px"></div>{h2(t, m, "We built for ourselves first.")}<div style="height: 16px"></div>'
+          + lead(t, m, 'Six Peak developed these buildings and LV built them. That owner-builder history is where the cost discipline on third-party work comes from.'))
+    body = (f'{hd}<div style="height: {px(m,40,28)}px"></div>{gen.trackstats(t, m)}<div style="height: {px(m,44,28)}px"></div>{grid}'
+            f'<div style="margin-top: {px(m,32,20)}px">{textlink(t, "All projects")}</div>')
+    return sec(t, m, body, bg=bg)
+
 def page_home(m):
-    return ''.join([nav(m, None), gen.hero_home(t, m), gen.counters(t, m), gen.explainer(t, m), gen.projects(t, m, bg=t['bg2']), partnership(m), what_we_build(m, bg=t['bg2']),
+    return ''.join([nav(m, None), gen.hero_home(t, m), gen.counters(t, m), gen.explainer(t, m), track_record(m, bg=t['bg2']), partnership(m), what_we_build(m, bg=t['bg2']),
                     gen.doors(t, m), gen.bd(t, m), gen.footer(t, m)])
 
 def page_pkg(m):

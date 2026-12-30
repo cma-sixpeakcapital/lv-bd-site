@@ -18,7 +18,7 @@ beside this script; the build copies them into static/site/. The map uses Leafle
 
 The contact form posts to /api/contact in app.py, which emails Schuyler once the sending settings are in place (see the README).
 """
-import hashlib, os, re, shutil, sys, html
+import datetime, hashlib, json, os, re, shutil, sys, html
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -104,7 +104,18 @@ SHELL = '''<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="icon" type="image/png" href="/static/site/img/favicon.png">
+<link rel="canonical" href="{url}">
+<meta property="og:site_name" content="LV Construction">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{image_alt}">
+<meta name="twitter:card" content="summary_large_image">
+{ld}<link rel="icon" type="image/png" href="/static/site/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=DM+Sans:wght@500;600;700&amp;display=swap">
@@ -146,8 +157,25 @@ VER = hashlib.sha1((CSS + JS).encode('utf-8')).hexdigest()[:10]      # changes w
 MAP_HEAD = ('<link rel="stylesheet" href="/static/site/vendor/leaflet/leaflet.css">\n<script src="/static/site/vendor/leaflet/leaflet.js" defer></script>\n')
 
 
-def shell(title, desc, d, p):
+# Share previews and search engines need full addresses. The preview site carries the same ones: it tells search engines to stay out.
+SITE = 'https://lvllc.com'
+SHARE = {'Home': ('home', 'Berryman I at dusk, seen from above'), 'Projects': ('projects', 'Oxford seen from above at sunset'),
+         'Affordable': ('affordable', 'Rendering of 2859 Francis Ave'),
+         **{'Project_' + _s: (_s, _b['hero_alt'].split(':')[0]) for _s, _b in gen2.BUILT.items()}}
+COMPANY = {'@context': 'https://schema.org', '@type': 'GeneralContractor', 'name': 'LV Construction', 'url': SITE + '/',
+           'logo': SITE + IMG + 'lv-construction-logo.png', 'image': SITE + IMG + 'share/home.jpg',
+           'description': 'General contractor for wood-frame apartment and tax credit housing in Los Angeles.',
+           'address': {'@type': 'PostalAddress', 'streetAddress': '560 Riverdale Dr', 'addressLocality': 'Glendale', 'addressRegion': 'CA',
+                       'postalCode': '91204', 'addressCountry': 'US'},
+           'areaServed': {'@type': 'City', 'name': 'Los Angeles'},
+           'parentOrganization': {'@type': 'Organization', 'name': 'Six Peak Capital', 'url': gen2.SIXPEAK}}
+
+
+def shell(title, desc, d, p, key=None, route=None):
+    pic, alt = SHARE.get(key, SHARE['Home'])
+    ld = ('<script type="application/ld+json">' + json.dumps(COMPANY, separators=(',', ':')) + '</script>\n') if key == 'Home' else ''
     return SHELL.format(title=html.escape(title), desc=html.escape(desc, quote=True), desktop=d, phone=p, ver=VER,
+                        url=SITE + (route or '/'), image=f'{SITE}{IMG}share/{pic}.jpg', image_alt=html.escape(alt, quote=True), ld=ld,
                         head=MAP_HEAD if 'data-lvmap' in d else '')
 
 
@@ -158,7 +186,7 @@ def main():
     for key, name, fn in gen2.PAGES:
         route, fname, title, desc = PAGES[key]
         d, p = body(fn, False), body(fn, True)
-        page = shell(title, desc, d, p)
+        page = shell(title, desc, d, p, key, route)
         assert '—' not in page, key
         open(os.path.join(ROOT, 'site', fname), 'w', encoding='utf-8').write(page)
         used |= set(re.findall(r'/static/site/img/([^"\') ,]+)', page))     # a srcset lists several files, separated by a width and a comma
@@ -169,7 +197,13 @@ def main():
     nf = lambda m: (gen2.nav(m, None) + gen2.sec(t, m, gen2.head(m, 'Page not found', 'That page is not here.', 'It may have moved when the site was rebuilt.')
                     + '<div style="height: 28px"></div>' + gen2.btn(t, m, 'Projects') + '&nbsp; ' + gen2.btn(t, m, 'Contact us', primary=False)) + gen.footer(t, m))
     open(os.path.join(ROOT, 'site', '404.html'), 'w', encoding='utf-8').write(
-        shell('Page not found | LV Construction', 'Page not found.', body(nf, False), body(nf, True)))
+        re.sub(r'<link rel="canonical"[^>]*>\n(?:<meta (?:property="og:|name="twitter:)[^>]*>\n)*', '<meta name="robots" content="noindex">\n',
+               shell('Page not found | LV Construction', 'Page not found.', body(nf, False), body(nf, True))))
+    # the list of pages for search engines
+    today = datetime.date.today().isoformat()
+    urls = ''.join(f'  <url><loc>{SITE}{PAGES[key][0]}</loc><lastmod>{today}</lastmod></url>\n' for key, _, _ in gen2.PAGES)
+    open(os.path.join(ROOT, 'site', 'sitemap.xml'), 'w', encoding='utf-8').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
     missing = sorted(u for u in used if not os.path.exists(os.path.join(ROOT, 'static', 'site', 'img', u)))
     print('images used:', len(used), '| missing files:', missing or 'none')
     print('links that lead nowhere yet:')
