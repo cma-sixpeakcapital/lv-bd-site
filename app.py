@@ -166,6 +166,15 @@ def robots():
     return Response(body, mimetype="text/plain")
 
 
+# Google Search Console proves who owns the site by fetching this file. Removing it ends the verification.
+GOOGLE_VERIFY = "googled5f8b6f6688e61a6.html"
+
+
+@app.route("/" + GOOGLE_VERIFY)
+def google_verify():
+    return Response("google-site-verification: " + GOOGLE_VERIFY, mimetype="text/html")
+
+
 @app.route("/sitemap.xml")
 def sitemap():
     # the list of pages for search engines, written by tools/sitegen/build_site.py

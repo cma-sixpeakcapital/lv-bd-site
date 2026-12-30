@@ -71,3 +71,5 @@ Each completed-building page shows 10 to 14 photos, grouped as the building, sha
 Every page carries a title, summary and a 1200 by 630 picture for link previews (`static/site/img/share/`), plus its full address. The homepage carries the company's details for search engines. `/sitemap.xml` lists the pages and is written at each build; `/robots.txt` points to it on lvllc.com only. All of it is set in `tools/sitegen/build_site.py` (`SHARE`, `COMPANY`, `SITE`). The preview site still tells search engines to stay out.
 
 The homepage's Track record section shows one photo of each finished building (`track_record()` and `HOME_ROWS` in `tools/sitegen/gen2.py`).
+
+Google Search Console (property `https://lvllc.com/`, in Chris Aiello's Google account) is verified by the file `/googled5f8b6f6688e61a6.html`, served from `app.py`. Do not remove it.
