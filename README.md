@@ -61,3 +61,7 @@ Email is sent through Resend (resend.com) over HTTPS, because Render's free plan
 | `CONTACT_FROM` | Optional. The sender shown, on a domain verified with Resend. Default: `LV Construction website <website@lvllc.com>` |
 
 Notes sent from any address other than lvllc.com carry "[Draft site test]" in the subject. Junk is filtered by a hidden field, a two-second minimum and a limit of five notes an hour from one connection.
+
+## Project photo galleries
+
+Each completed-building page shows 10 to 14 photos, grouped as the building, shared spaces and apartments, with a full-screen viewer (arrows, arrow keys, swipe). The list and the sizing script are in `tools/project_photos/` (see its README). The viewer is in `tools/sitegen/site.js` and `extra.css`.

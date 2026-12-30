@@ -4,6 +4,7 @@ import json, os, sys, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen
 from gen import px, wrap, sec, eyebrow, h2, lead, btn, textlink, logo, icon, h1, cnt, FONT, DISP, RUST
+from gallery_data import GALLERY     # written by tools/project_photos/build.py
 
 OUT = '/home/claude/lvmock/root2/project'
 gen.BLOB.clear()
@@ -288,7 +289,8 @@ def done_card(m, p, ratio='3 / 2'):
     return (f'<a href="#" data-proj="{SLUG[name]}" style="display: block; text-decoration: none; color: {TX}"><img src="{B[key]}" alt="{alt}" style="display: block; width: 100%; aspect-ratio: {ratio}; object-fit: cover">'
             f'<div style="margin-top: 14px; font-family: {DISP}; font-weight: 600; font-size: 24px; color: {TX}">{name}</div>'
             f'<div style="margin-top: 2px; font-size: 15px; color: {MU}">{hood} | Delivered {yr}</div>'
-            f'<div style="margin-top: 2px; font-size: 15px; color: {MU}">{u} leasable units | {sf} square feet</div></a>')
+            f'<div style="margin-top: 2px; font-size: 15px; color: {MU}">{u} leasable units | {sf} square feet</div>'
+            f'<div style="margin-top: 8px; font-size: 15px; font-weight: 600; color: {t["link"]}">{photo_count(SLUG[name])} photos</div></a>')
 
 def table(m, cols, rows, total=None, widths=None):
     """cols: list of (label, align). Desktop: grid rows. Phone: stacked label/value blocks."""
@@ -359,7 +361,7 @@ def page_projects(m):
                      'Eight buildings completed since 2020, ten under construction and one awarded. Type III and V wood frame, with and without podium or subterranean parking, from 11 to 232 units.', pb=px(m, 40, 24))
     mapsec = sec(t, m, project_map(m), pt=0, pb=px(m, 72, 40))
     done = sec(t, m, head(m, 'Completed', 'Developed by Six Peak, built by LV') + f'<div style="height: {px(m,40,26)}px"></div>'
-               + f'<div style="display: grid; grid-template-columns: repeat({px(m,3,1)}, minmax(0, 1fr)); gap: {px(m,"56px 32px","32px")}">' + ''.join(done_card(m, p) for p in DONE) + '</div>'
+               + f'<div style="display: grid; grid-template-columns: repeat({px(m,2,1)}, minmax(0, 1fr)); gap: {px(m,"64px 32px","36px")}">' + ''.join(done_card(m, p) for p in DONE) + '</div>'
                , bg=t['bg2'])
     uc = sec(t, m, head(m, 'Under construction', 'Ten projects, 927 units') + f'<div style="height: {px(m,40,24)}px"></div>'
              + table(m, [('Project', 'left'), ('Submarket', 'left'), ('Program', 'left'), ('Units', 'right'), ('Completion', 'right')], UC,
@@ -452,6 +454,84 @@ BUILT = {
 }
 SLUG = {b['name']: slug for slug, b in BUILT.items()}
 
+# ------------------------------------------------------------------ project photo galleries
+GIMG = '/static/site/img/projects/g/'
+
+def photo_count(slug):
+    return 1 + sum(len(items) for _, items in GALLERY[slug])     # the large photo at the top, plus the gallery
+
+def _ar(it):
+    return it['w'] / it['h']
+
+def _rows(items, cap):
+    """Split a group into rows of about equal weight (the photos' width-to-height ratios added up), none heavier than cap.
+    Worked from the end, so when the count is odd the single large photo comes first."""
+    total = sum(_ar(i) for i in items)
+    n = max(1, -(-int((total - 0.06) * 1000) // int(cap * 1000)))
+    target, rows, cur, tot = total / n, [], [], 0.0
+    for it in reversed(items):
+        cur.insert(0, it); tot += _ar(it)
+        if tot >= target - 0.05 and len(rows) < n - 1:
+            rows.insert(0, cur); cur, tot = [], 0.0
+    if cur:
+        rows.insert(0, cur)
+    return rows
+
+def _rows_phone(items):
+    """One photo across; two upright photos side by side."""
+    rows, i = [], 0
+    while i < len(items):
+        if _ar(items[i]) < 1 and i + 1 < len(items) and _ar(items[i + 1]) < 1:
+            rows.append(items[i:i + 2]); i += 2
+        else:
+            rows.append(items[i:i + 1]); i += 1
+    return rows
+
+GAL_W = 1040     # width of the page column on a computer
+
+def gallery(m, b, slug):
+    gap = px(m, 16, 12)
+    out, k, total = '', 1, photo_count(slug)
+    for label, items in GALLERY[slug]:
+        apartments = label == 'Apartments'
+        full = 4.5 if apartments else 3.0          # three across for apartments, two across for the building and shared spaces
+        rows = _rows_phone(items) if m else _rows(items, full)
+        if not m:
+            # a single photo is not stretched across the page when its original is small or it is upright: it joins the row next to it
+            for j, row in enumerate(rows):
+                if len(row) == 1 and len(rows) > 1 and (max(row[0]['w'], row[0]['h']) < 1000 or _ar(row[0]) < 1):
+                    if j + 1 < len(rows):
+                        rows[j + 1] = row + rows[j + 1]
+                    else:
+                        rows[j - 1] = rows[j - 1] + row
+                    rows.pop(j)
+                    break
+        body = ''
+        for row in rows:
+            tot = sum(_ar(i) for i in row)
+            # a lone apartment photo, or a lone small original, keeps the size it would have in a full row
+            lone = not m and len(row) == 1 and (apartments or max(row[0]['w'], row[0]['h']) < 1000 or _ar(row[0]) < 1)
+            want = full if lone else 0
+            spacer = f'<div style="flex: {want - tot:.3f} 1 0"></div>' if want - tot > 0.2 else ''
+            cells = ''
+            for it in row:
+                k += 1
+                ar = _ar(it)
+                big = GIMG + it['f'] + '.jpg'
+                mid = GIMG + it['f'] + '-m.jpg'
+                wide = px(m, GAL_W * ar / max(tot, want), 420 * ar / tot)
+                cells += (f'<figure style="margin: 0; flex: {ar:.4f} 1 0; min-width: 0">'
+                          f'<a class="lbx" href="{big}" data-cap="{it["cap"]}" data-w="{it["w"]}" data-h="{it["h"]}" aria-label="{it["cap"]}: open photo {k} of {total}" style="display: block">'
+                          f'<img src="{mid}" srcset="{mid} {it["mw"]}w, {big} {it["w"]}w" sizes="{wide:.0f}px" width="{it["w"]}" height="{it["h"]}" alt="{it["alt"]}" '
+                          f'style="display: block; width: 100%; height: auto; aspect-ratio: {it["w"]} / {it["h"]}; object-fit: cover"></a>'
+                          f'<figcaption style="margin-top: 8px; font-size: {px(m,15,14)}px; color: {MU}">{it["cap"]}</figcaption></figure>')
+            body += f'<div style="display: flex; gap: {gap}px; align-items: flex-start; margin-top: {gap + 6}px">{cells}{spacer}</div>'
+        out += (f'<h3 style="margin: {px(m,56,36)}px 0 0; font-family: {DISP}; font-weight: 600; font-size: {px(m,28,22)}px; line-height: 1.2; color: {TX}">{label}</h3>{body}')
+    cred = f'<p style="margin: 28px 0 0; font-size: 14px; color: {MU}">{b["credit"]}</p>' if b['credit'] else ''
+    return sec(t, m, head(m, 'Photos', f'{b["name"]}, finished')
+               + f'<p style="margin: 14px 0 0; font-size: {px(m,17,16)}px; color: {MU}">{total} photos. {"Tap" if m else "Click"} any photo to see it larger.</p>'
+               + out + cred, pb=px(m, 56, 32))
+
 def project_page(slug):
     b = BUILT[slug]
     def page(m):
@@ -462,7 +542,8 @@ def project_page(slug):
         cap = f'<figcaption style="margin-top: 12px; font-size: 14px; color: {MU}">{b["credit"]}</figcaption>' if b['credit'] else ''
         top = sec(t, m, f'{crumb}<div style="height: {px(m,24,12)}px"></div>{h1(t, m, b["name"], d=84, p=46)}'
                   f'<div style="margin-top: 14px; font-size: {px(m,20,17)}px; color: {MU}">{b["addr"]}, {b["hood"]} | {when}</div>'
-                  f'<figure style="margin: {px(m,48,28)}px 0 0"><img src="{B[b["hero"]]}" alt="{b["hero_alt"]}" style="display: block; width: 100%; aspect-ratio: {px(m,"16 / 9","4 / 3")}; object-fit: cover">{cap}</figure>'
+                  f'<figure style="margin: {px(m,48,28)}px 0 0"><a class="lbx" href="{B[b["hero"]]}" data-cap="{b["name"]}" aria-label="{b["name"]}: open photo 1 of {photo_count(slug)}" style="display: block">'
+                  f'<img src="{B[b["hero"]]}" alt="{b["hero_alt"]}" style="display: block; width: 100%; aspect-ratio: {px(m,"16 / 9","4 / 3")}; object-fit: cover"></a>{cap}</figure>'
                   f'<div style="height: {px(m,56,32)}px"></div>'
                   + stat_row(m, [(b['lu'], 'leasable units'), (b['sf'], 'square feet'), (b['levels'], b['levels_note']),
                                  (b['delivered'].split()[-1], f'delivered in {month}' if month else 'delivered')]),
@@ -475,14 +556,13 @@ def project_page(slug):
                     f'<p style="margin: 0; font-size: {px(m,19,17)}px; line-height: 1.6; color: {TX}">{b["para"]}</p>'
                     f'<p style="margin: 16px 0 0; font-size: {px(m,19,17)}px; line-height: 1.6; color: {MU}">Six Peak developed the building and LV built it.</p></div>'
                     f'<div>{fl}</div></div>', bg=t['bg2'])
-        g = ''.join(f'<figure style="margin: 0"><img src="{B[k]}" alt="{alt}" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"><figcaption style="margin-top: 10px; font-size: 15px; color: {MU}">{c}</figcaption></figure>' for k, c, alt in b['gal'])
-        gallery = sec(t, m, grid(m, 3, g, gap=28, mgap=24), pb=px(m, 40, 24))
+        photos = gallery(m, b, slug)
         names = [d[0] for d in DONE]
         at = names.index(b['name'])
         more = [DONE[(at + k) % len(DONE)] for k in (1, 2, 3)]
         others = sec(t, m, head(m, 'More buildings', 'Buildings like this one') + f'<div style="height: {px(m,36,24)}px"></div>'
                      + f'<div style="display: grid; grid-template-columns: repeat({px(m,3,1)}, minmax(0, 1fr)); gap: {px(m,28,28)}px">' + ''.join(done_card(m, p, ratio='4 / 3') for p in more) + '</div>')
-        return ''.join([nav(m, 'projects'), top, story, gallery, others, gen.bd(t, m, bg=t['bg2']), gen.footer(t, m)])
+        return ''.join([nav(m, 'projects'), top, story, photos, others, gen.bd(t, m, bg=t['bg2']), gen.footer(t, m)])
     return page
 
 # =================================================================== AFFORDABLE

@@ -161,7 +161,7 @@ def main():
         page = shell(title, desc, d, p)
         assert '—' not in page, key
         open(os.path.join(ROOT, 'site', fname), 'w', encoding='utf-8').write(page)
-        used |= set(re.findall(r'/static/site/img/([^"\')]+)', page))
+        used |= set(re.findall(r'/static/site/img/([^"\') ,]+)', page))     # a srcset lists several files, separated by a width and a comma
         dead[fname] = sorted(set(re.findall(r'<a href="#"[^>]*>(?:<svg.*?</svg>)?([^<]{0,60})', d)))
         print(f'{route:22s} site/{fname:24s} {len(page) // 1024:4d} KB')
     open(os.path.join(ROOT, 'static', 'site', 'site.css'), 'w', encoding='utf-8').write(CSS)

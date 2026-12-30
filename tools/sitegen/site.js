@@ -229,12 +229,74 @@
     });
   }
 
+  /* Project photos: click one to see it large, then step through the rest with the arrows, the arrow keys or a swipe. */
+  var lbBox = null, lbList = [], lbAt = 0, lbFrom = null;
+  function lbBuild() {
+    var d = document.createElement('dialog');
+    d.className = 'lvlb';
+    d.setAttribute('aria-label', 'Photo viewer');
+    var svg = function (path) { return '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + path + '"/></svg>'; };
+    d.innerHTML = '<button type="button" class="lvlb-x" aria-label="Close the photo viewer">' + svg('M5 5l14 14M19 5L5 19') + '</button>'
+      + '<button type="button" class="lvlb-p" aria-label="Previous photo">' + svg('M15 4l-8 8 8 8') + '</button>'
+      + '<figure class="lvlb-f"><img class="lvlb-i" alt=""><figcaption class="lvlb-c" aria-live="polite"></figcaption></figure>'
+      + '<button type="button" class="lvlb-n" aria-label="Next photo">' + svg('M9 4l8 8-8 8') + '</button>';
+    document.body.appendChild(d);
+    d.querySelector('.lvlb-x').addEventListener('click', function () { d.close(); });
+    d.querySelector('.lvlb-p').addEventListener('click', function () { lbShow(lbAt - 1); });
+    d.querySelector('.lvlb-n').addEventListener('click', function () { lbShow(lbAt + 1); });
+    d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+    d.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') { e.preventDefault(); lbShow(lbAt - 1); }
+      if (e.key === 'ArrowRight') { e.preventDefault(); lbShow(lbAt + 1); }
+    });
+    var x0 = null;
+    d.addEventListener('touchstart', function (e) { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+    d.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 45) lbShow(lbAt + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    d.addEventListener('close', function () {
+      document.documentElement.style.overflow = '';
+      if (lbFrom && lbFrom.focus) lbFrom.focus();
+    });
+    return d;
+  }
+  function lbShow(i) {
+    var n = lbList.length, a, img, pre;
+    lbAt = (i + n) % n;
+    a = lbList[lbAt];
+    img = lbBox.querySelector('.lvlb-i');
+    img.src = a.getAttribute('href');
+    img.alt = (a.querySelector('img') || {}).alt || '';
+    /* small originals are not blown up past 1.4 times their size */
+    img.style.maxWidth = a.getAttribute('data-w') ? 'min(100%, ' + Math.round(a.getAttribute('data-w') * 1.4) + 'px)' : '100%';
+    lbBox.querySelector('.lvlb-c').textContent = (a.getAttribute('data-cap') || '') + '  |  ' + (lbAt + 1) + ' of ' + n;
+    if (n > 1) { pre = new Image(); pre.src = lbList[(lbAt + 1) % n].getAttribute('href'); }
+  }
+  function initPhotos(root) {
+    var links = all(root, 'a.lbx');
+    if (!links.length || typeof HTMLDialogElement === 'undefined') return;     /* without it, each photo still opens by its link */
+    links.forEach(function (a, i) {
+      a.addEventListener('click', function (e) {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        if (!lbBox) lbBox = lbBuild();
+        lbList = links; lbFrom = a;
+        lbShow(i);
+        document.documentElement.style.overflow = 'hidden';
+        lbBox.showModal();
+      });
+    });
+  }
+
   function start() {
     all(document, '[data-lvform]').forEach(initForm);
     all(document, '[data-count]').forEach(initCount);
     all(document, '[data-lvp]').forEach(initSteps);
     all(document, '[data-lvx]').forEach(initExplainer);
     all(document, '[data-lvmapwrap]').forEach(initMap);
+    all(document, '.lv').forEach(initPhotos);     /* the desktop and phone layouts each keep their own list */
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
