@@ -269,13 +269,13 @@ def page_gmp(m):
     return ''.join([nav(m, 'gmp'), hero, stg, start, line, faq, gen.bd(t, m), gen.footer(t, m, True)])
 
 # =================================================================== PROJECTS
-DONE = [('Crenshaw', 'South Los Angeles', '48', '58,500', '2026', 'clark', 'Crenshaw, a six-story building in grey, white and orange, seen from across Crenshaw Boulevard'),   # Chris, 31 Dec 2026: completed, and the showcase project
+DONE = [('Oxford', 'East Hollywood', '141', '66,500', '2022', 'oxford2', 'Oxford, a seven-story building seen from above'),          # Chris, 31 Dec 2026: Oxford is the showcase building; it leads every list
+        ('Crenshaw', 'South Los Angeles', '48', '58,500', '2026', 'clark', 'Crenshaw, a six-story building in grey, white and orange, seen from across Crenshaw Boulevard'),   # Chris, 31 Dec 2026: completed
         ('Berryman I', 'Mar Vista', '156', '82,700', '2025', 'berry', 'Berryman I at dusk, seen from above'),
         ('Berryman II', 'Mar Vista', '126', '60,500', '2025', 'berry2', 'Berryman II at dusk, from the street'),
         ('Reading', 'Westchester', '124', '56,200', '2025', 'reading', 'Reading, a five-story blue and white building'),
         ('Wilton', 'Hollywood', '132', '62,500', '2026', 'wilton', 'Wilton, seen from the street corner'),
         ('Venice', 'Mar Vista', '112', '54,500', '2023', 'venice', 'Venice, a four-story white and black building'),
-        ('Oxford', 'East Hollywood', '141', '66,500', '2022', 'oxford2', 'Oxford, a seven-story building seen from above'),
         ('Kenmore', 'East Hollywood', '29', '12,000', '2021', 'kenmore', 'Kenmore, a three-story white and dark green building seen from the street'),
         ('Bonner', 'North Hollywood', '31', '12,000', '2020', 'bonner', 'Bonner, a white four-story building seen from above, with the valley behind it')]
 UC = [('2859 Francis Ave', 'Koreatown', '4% tax credit', '232', 'Mar 2029'), ('9033 Ramsgate Ave', 'Westchester', 'ED1', '116', 'Sep 2027'),   # Chris, 22 Dec 2026: Ramsgate and Troost are ED1, not tax credit and not market rate
@@ -288,9 +288,9 @@ UC = [('2859 Francis Ave', 'Koreatown', '4% tax credit', '232', 'Mar 2029'), ('9
 UNIT_WORD = {'Crenshaw': 'apartments'}      # Crenshaw is conventional apartments; the other completed buildings count leasable units (co-living)
 def unit_word(name): return UNIT_WORD.get(name, 'leasable units')
 
-def done_card(m, p, ratio='3 / 2'):
+def done_card(m, p, ratio='3 / 2', img=None, pos='50% 50%'):
     name, hood, u, sf, yr, key, alt = p
-    return (f'<a href="#" data-proj="{SLUG[name]}" style="display: block; text-decoration: none; color: {TX}"><img src="{B[key]}" alt="{alt}" style="display: block; width: 100%; aspect-ratio: {ratio}; object-fit: cover">'
+    return (f'<a href="#" data-proj="{SLUG[name]}" style="display: block; text-decoration: none; color: {TX}"><img src="{img or B[key]}" alt="{alt}" style="display: block; width: 100%; aspect-ratio: {ratio}; object-fit: cover; object-position: {pos}">'
             f'<div style="margin-top: 14px; font-family: {DISP}; font-weight: 600; font-size: 24px; color: {TX}">{name}</div>'
             f'<div style="margin-top: 2px; font-size: 15px; color: {MU}">{hood} | Delivered {yr}</div>'
             f'<div style="margin-top: 2px; font-size: 15px; color: {MU}">{u} {unit_word(name)} | {sf} square feet</div>'
@@ -365,7 +365,7 @@ def page_projects(m):
                      'Nine buildings completed since 2020, nine under construction and one awarded. Type III and V wood frame, with and without podium or subterranean parking, from 11 to 232 units.', pb=px(m, 40, 24))
     mapsec = sec(t, m, project_map(m), pt=0, pb=px(m, 72, 40))
     done = sec(t, m, head(m, 'Completed', 'Developed by Six Peak, built by LV') + f'<div style="height: {px(m,40,26)}px"></div>'
-               + f'<div style="display: grid; grid-template-columns: repeat({px(m,2,1)}, minmax(0, 1fr)); gap: {px(m,"64px 32px","36px")}">' + f'<div style="grid-column: 1 / -1">{done_card(m, DONE[0], ratio=px(m, "21 / 9", "3 / 2"))}</div>'      # the showcase building runs the full width
+               + f'<div style="display: grid; grid-template-columns: repeat({px(m,2,1)}, minmax(0, 1fr)); gap: {px(m,"64px 32px","36px")}">' + f'<div style="grid-column: 1 / -1">{done_card(m, DONE[0], ratio=px(m, "16 / 9", "3 / 2"), img=B["oxhero"], pos="50% 0%")}</div>'      # the showcase building runs the full width; cut from the top so the tower is whole
                + ''.join(done_card(m, p) for p in DONE[1:]) + '</div>'
                , bg=t['bg2'])
     uc = sec(t, m, head(m, 'Under construction', 'Nine projects, 879 units') + f'<div style="height: {px(m,40,24)}px"></div>'
@@ -871,8 +871,8 @@ gen.pcard = _pcard      # the homepage's building cards lead to their project pa
 
 # =================================================================== HOME + PACKAGE (round 1 B, corrected)
 # ------------------------------------------------------------------ homepage: the nine finished buildings
-HOME_ROWS = [[('crenshaw', 'crenshaw-01'), ('berryman-1', 'berryman-1-01')],
-             [('oxford', 'oxford-01'), ('bonner', 'bonner-01'), ('berryman-2', 'berryman-2-01')],
+HOME_ROWS = [[('oxford', 'oxford-01'), ('crenshaw', 'crenshaw-01')],
+             [('berryman-1', 'berryman-1-01'), ('bonner', 'bonner-01'), ('berryman-2', 'berryman-2-01')],
              [('wilton', 'wilton-01'), ('venice', 'venice-01'), ('reading', 'reading-01'), ('kenmore', 'kenmore-01')]]
 
 def _gphoto(slug, f):

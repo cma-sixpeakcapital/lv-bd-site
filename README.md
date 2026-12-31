@@ -68,7 +68,9 @@ Each completed-building page shows 10 to 14 photos, grouped as the building, sha
 
 ## The showcase building
 
-Crenshaw (5365 Crenshaw Blvd, known as The Clark) is the showcase since 31 December 2026: it is the homepage photo, the first photo in Track record, the full-width first card on the Projects page and the default share picture. To change the showcase, reorder `DONE` and `HOME_ROWS` in `gen2.py`, change the photo and caption in `hero_home` in `gen.py`, and remake `static/site/img/share/home.jpg`. The large Crenshaw photo and its share pictures come from `tools/project_photos/crenshaw_hero.py`. Crenshaw counts apartments; the other completed buildings count leasable units (`UNIT_WORD` in `gen2.py`).
+Oxford is the showcase since 31 December 2026: it is the homepage photo, the first photo in Track record, the full-width first card on the Projects page and the default share picture. To change the showcase, reorder `DONE` and `HOME_ROWS` in `gen2.py`, change the photo and caption in `hero_home` in `gen.py`, and remake `static/site/img/share/home.jpg`. The homepage photo comes from `tools/project_photos/oxford_hero.py`.
+
+Crenshaw (5365 Crenshaw Blvd, known as The Clark) was added as the ninth completed building the same day. Its large photo and share picture come from `tools/project_photos/crenshaw_hero.py`. Crenshaw counts apartments; the other completed buildings count leasable units (`UNIT_WORD` in `gen2.py`).
 
 ## Share previews and search engines
 

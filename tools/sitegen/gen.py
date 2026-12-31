@@ -391,9 +391,9 @@ def hero_home(t, m):
         top = (f'{eb}<div style="height: 22px"></div>{h1(t, m, H1_HOME, d=76, p=42, mw=1040)}<div style="height: {px(m,36,22)}px"></div>'
                f'<div style="display: grid; grid-template-columns: {px(m,"minmax(0, 1fr) auto","minmax(0, 1fr)")}; gap: {px(m,48,24)}px; align-items: end">'
                f'{lead(t, m, SUB_HOME, 520)}{cta_home(t, m)}</div>')
-        photo = (f'<figure style="margin: {px(m,64,36)}px 0 0"><img src="{BLOB["clark"]}" alt="Crenshaw seen from across Crenshaw Boulevard: a six-story building in grey, white and orange with red balconies" '
-                 f'style="display: block; width: 100%; aspect-ratio: {px(m,"21 / 9","4 / 3")}; object-fit: cover; object-position: {px(m,"50% 45%","52% 50%")}">'
-                 f'<figcaption style="margin-top: 12px; font-size: 14px; line-height: 1.5; color: {t["muted"]}"><span style="display: block">Crenshaw, South Los Angeles. 48 apartments over ground-floor retail. Developed by Praxis Development Group with Six Peak, built by LV, delivered December 2026.</span>'
+        photo = (f'<figure style="margin: {px(m,64,36)}px 0 0"><img src="{BLOB["oxhero"]}" alt="Oxford seen from above at sunset: seven stories of dark grey and white with balconies on the street corner" '
+                 f'style="display: block; width: 100%; aspect-ratio: {px(m,"16 / 9","4 / 3")}; object-fit: cover; object-position: 50% 0%">'
+                 f'<figcaption style="margin-top: 12px; font-size: 14px; line-height: 1.5; color: {t["muted"]}"><span style="display: block">Oxford, East Hollywood. 141 leasable units. Developed by Six Peak, built by LV, delivered 2022.</span>'
                  f'<span style="display: block; margin-top: 4px; color: {t["text"]}">{NOTE_HOME}</span></figcaption></figure>')
         return sec(t, m, top + photo, pt=px(m, 88, 44), pb=0)
     left = (f'<div>{eb}<div style="height: 20px"></div>{h1(t, m, H1_HOME, d=56, p=36, mw=560)}<div style="height: 20px"></div>{lead(t, m, SUB_HOME, 520)}'

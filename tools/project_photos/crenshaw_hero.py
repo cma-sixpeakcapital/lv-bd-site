@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""The large Crenshaw photo (homepage and project page) and the two share pictures made from it.
+"""The large Crenshaw photo (project page and Projects card) and its share picture.
 
     python3 tools/project_photos/crenshaw_hero.py <the-clark-photo-selects-dir>
 
 Source: TheClark_EAST-elevation_DSF9829.jpg (photograph by Daniel Rhone, 20 December 2026). The empty road at the bottom is cropped off.
-Writes static/site/img/crenshaw.jpg (2000 x 1040), static/site/img/share/crenshaw.jpg and static/site/img/share/home.jpg (1200 x 630).
+Writes static/site/img/crenshaw.jpg (2000 x 1040) and static/site/img/share/crenshaw.jpg (1200 x 630).
 """
 import os, sys
 from PIL import Image, ImageOps
@@ -19,6 +19,5 @@ hero.save(os.path.join(IMG, 'crenshaw.jpg'), 'JPEG', quality=84, optimize=True, 
 sw = round(h * 0.70 * 1200 / 630)
 x0 = round(w * 0.56 - sw / 2)
 share = im.crop((x0, round(h * 0.10), x0 + sw, round(h * 0.80))).resize((1200, 630), Image.LANCZOS)
-for name in ('crenshaw', 'home'):
-    share.save(os.path.join(IMG, 'share', name + '.jpg'), 'JPEG', quality=84, optimize=True, progressive=True)
+share.save(os.path.join(IMG, 'share', 'crenshaw.jpg'), 'JPEG', quality=84, optimize=True, progressive=True)
 print('hero', hero.size, '| share', share.size)
