@@ -269,7 +269,8 @@ def page_gmp(m):
     return ''.join([nav(m, 'gmp'), hero, stg, start, line, faq, gen.bd(t, m), gen.footer(t, m, True)])
 
 # =================================================================== PROJECTS
-DONE = [('Berryman I', 'Mar Vista', '156', '82,700', '2025', 'berry', 'Berryman I at dusk, seen from above'),
+DONE = [('Crenshaw', 'South Los Angeles', '48', '58,500', '2026', 'clark', 'Crenshaw, a six-story building in grey, white and orange, seen from across Crenshaw Boulevard'),   # Chris, 31 Dec 2026: completed, and the showcase project
+        ('Berryman I', 'Mar Vista', '156', '82,700', '2025', 'berry', 'Berryman I at dusk, seen from above'),
         ('Berryman II', 'Mar Vista', '126', '60,500', '2025', 'berry2', 'Berryman II at dusk, from the street'),
         ('Reading', 'Westchester', '124', '56,200', '2025', 'reading', 'Reading, a five-story blue and white building'),
         ('Wilton', 'Hollywood', '132', '62,500', '2026', 'wilton', 'Wilton, seen from the street corner'),
@@ -278,18 +279,21 @@ DONE = [('Berryman I', 'Mar Vista', '156', '82,700', '2025', 'berry', 'Berryman 
         ('Kenmore', 'East Hollywood', '29', '12,000', '2021', 'kenmore', 'Kenmore, a three-story white and dark green building seen from the street'),
         ('Bonner', 'North Hollywood', '31', '12,000', '2020', 'bonner', 'Bonner, a white four-story building seen from above, with the valley behind it')]
 UC = [('2859 Francis Ave', 'Koreatown', '4% tax credit', '232', 'Mar 2029'), ('9033 Ramsgate Ave', 'Westchester', 'ED1', '116', 'Sep 2027'),   # Chris, 22 Dec 2026: Ramsgate and Troost are ED1, not tax credit and not market rate
-      ('11143 Acama St', 'Studio City', '4% tax credit', '131', 'Q2 2029'), ('5365 Crenshaw Blvd', 'South Los Angeles', 'Market rate', '48', 'Dec 2026'),
+      ('11143 Acama St', 'Studio City', '4% tax credit', '131', 'Q2 2029'),
       ('10953 Whipple St', 'North Hollywood', '4% tax credit', '91', 'Q4 2027'), ('5150 Riverton / 5151 Denny', 'North Hollywood', '4% tax credit', '80', 'Feb 2028'),
       ('11218 Califa St', 'North Hollywood', '4% tax credit', '76', 'Q4 2027'), ('5655 Lexington Ave', 'Hollywood', '4% tax credit', '67', 'Feb 2028'),
       ('5614 Troost Ave', 'Valley Village', 'ED1', '75', 'Q3 2028'),
       ('1172 Nelrose Ave', 'Venice', 'Market rate', '11', 'May 2027')]
+
+UNIT_WORD = {'Crenshaw': 'apartments'}      # Crenshaw is conventional apartments; the other completed buildings count leasable units (co-living)
+def unit_word(name): return UNIT_WORD.get(name, 'leasable units')
 
 def done_card(m, p, ratio='3 / 2'):
     name, hood, u, sf, yr, key, alt = p
     return (f'<a href="#" data-proj="{SLUG[name]}" style="display: block; text-decoration: none; color: {TX}"><img src="{B[key]}" alt="{alt}" style="display: block; width: 100%; aspect-ratio: {ratio}; object-fit: cover">'
             f'<div style="margin-top: 14px; font-family: {DISP}; font-weight: 600; font-size: 24px; color: {TX}">{name}</div>'
             f'<div style="margin-top: 2px; font-size: 15px; color: {MU}">{hood} | Delivered {yr}</div>'
-            f'<div style="margin-top: 2px; font-size: 15px; color: {MU}">{u} leasable units | {sf} square feet</div>'
+            f'<div style="margin-top: 2px; font-size: 15px; color: {MU}">{u} {unit_word(name)} | {sf} square feet</div>'
             f'<div style="margin-top: 8px; font-size: 15px; font-weight: 600; color: {t["link"]}">{photo_count(SLUG[name])} photos</div></a>')
 
 def table(m, cols, rows, total=None, widths=None):
@@ -358,27 +362,41 @@ AWARDED = [('8350 Reseda Blvd', 'Northridge', '4% tax credit', '206')]
 
 def page_projects(m):
     hero = page_hero(m, 'Projects', 'Wood-frame apartment buildings in the City of Los Angeles.',
-                     'Eight buildings completed since 2020, ten under construction and one awarded. Type III and V wood frame, with and without podium or subterranean parking, from 11 to 232 units.', pb=px(m, 40, 24))
+                     'Nine buildings completed since 2020, nine under construction and one awarded. Type III and V wood frame, with and without podium or subterranean parking, from 11 to 232 units.', pb=px(m, 40, 24))
     mapsec = sec(t, m, project_map(m), pt=0, pb=px(m, 72, 40))
     done = sec(t, m, head(m, 'Completed', 'Developed by Six Peak, built by LV') + f'<div style="height: {px(m,40,26)}px"></div>'
-               + f'<div style="display: grid; grid-template-columns: repeat({px(m,2,1)}, minmax(0, 1fr)); gap: {px(m,"64px 32px","36px")}">' + ''.join(done_card(m, p) for p in DONE) + '</div>'
+               + f'<div style="display: grid; grid-template-columns: repeat({px(m,2,1)}, minmax(0, 1fr)); gap: {px(m,"64px 32px","36px")}">' + f'<div style="grid-column: 1 / -1">{done_card(m, DONE[0], ratio=px(m, "21 / 9", "3 / 2"))}</div>'      # the showcase building runs the full width
+               + ''.join(done_card(m, p) for p in DONE[1:]) + '</div>'
                , bg=t['bg2'])
-    uc = sec(t, m, head(m, 'Under construction', 'Ten projects, 927 units') + f'<div style="height: {px(m,40,24)}px"></div>'
+    uc = sec(t, m, head(m, 'Under construction', 'Nine projects, 879 units') + f'<div style="height: {px(m,40,24)}px"></div>'
              + table(m, [('Project', 'left'), ('Submarket', 'left'), ('Program', 'left'), ('Units', 'right'), ('Completion', 'right')], UC,
-                     total=('Ten projects', '927 units', {0: 'Ten projects', 3: '927'})))
+                     total=('Nine projects', '879 units', {0: 'Nine projects', 3: '879'})))
     aw = sec(t, m, head(m, 'Awarded, in preconstruction', 'One project, 206 units') + f'<div style="height: {px(m,40,24)}px"></div>'
              + table(m, [('Project', 'left'), ('Submarket', 'left'), ('Program', 'left'), ('Units', 'right')], AWARDED), pt=0)
     return ''.join([nav(m, 'projects'), hero, mapsec, done, uc, aw, gen.bd(t, m, bg=t['bg2']), gen.footer(t, m)])
 
-# =================================================================== PROJECT PAGES (the eight completed buildings)
+# =================================================================== PROJECT PAGES (the nine completed buildings)
 # Facts and where they came from (19 Nov 2026): structure and architect from each building's City of Los Angeles certificate of occupancy
 # (Berryman I and II, Oxford, Kenmore, Bonner), the March 2026 offering memorandum (Wilton) and the project team directories and architect
 # contracts in the Six Peak Dropbox (Venice, Reading); leasable units, apartments, square feet and delivery from the live site and the LV pitchbook.
-def _b(name, addr, hood, delivered, lu, apts, sf, levels, levels_note, headline, structure, architect, para, hero, hero_alt, gal, program=None, credit=None):
+def _b(name, addr, hood, delivered, lu, apts, sf, levels, levels_note, headline, structure, architect, para, hero, hero_alt, gal, program=None, credit=None, developer='Six Peak Capital',
+       dev_line='Six Peak developed the building and LV built it.', dev_short='developed by Six Peak Capital and built by LV Construction'):
     return dict(name=name, addr=addr, hood=hood, delivered=delivered, lu=lu, apts=apts, sf=sf, levels=levels, levels_note=levels_note, headline=headline,
-                structure=structure, architect=architect, para=para, hero=hero, hero_alt=hero_alt, gal=gal, program=program, credit=credit)
+                structure=structure, architect=architect, para=para, hero=hero, hero_alt=hero_alt, gal=gal, program=program, credit=credit, developer=developer, dev_line=dev_line, dev_short=dev_short)
 
 BUILT = {
+    # Crenshaw (31 Dec 2026). Structure, height, unit count and mix, and the roof and deck areas: KFA's bid set of 22 December 2023, sheet G001. Developer and architect: the
+    # project directory. Both are in the Six Peak Dropbox under Investments/Los Angeles/Closed/Crenshaw 5365. Square feet: the bid set's total building area, 58,486.
+    'crenshaw': _b('Crenshaw', '5365 Crenshaw Blvd', 'South Los Angeles', 'December 2026', '48', '48', '58,500', '6 levels', 'five of Type III-A over a concrete podium',
+                   'Five levels of wood frame over a concrete podium',
+                   'Type III-A wood frame, five levels, over one level of Type I-A at grade and one level of Type I-A subterranean parking', 'KFA',
+                   'Six stories at Crenshaw Boulevard and 54th Street: five levels of Type III-A wood frame over a concrete podium with retail at the sidewalk, '
+                   'above one level of subterranean parking. Known as The Clark, it has 48 apartments, from studios to a three-bedroom, an amenity room that opens onto a deck, '
+                   'and a roof deck. The Metro K Line runs down Crenshaw Boulevard in front of the building.',
+                   'clark', 'Crenshaw seen from across Crenshaw Boulevard: a six-story building in grey, white and orange with red balconies',
+                   [], program='48 apartments over ground-floor retail', credit='Photography: Daniel Rhone',
+                   developer='Praxis Development Group, with Six Peak Capital', dev_line='Praxis Development Group developed the building with Six Peak, and LV built it.',
+                   dev_short='developed by Praxis Development Group with Six Peak Capital and built by LV Construction'),
     'berryman-1': _b('Berryman I', '4339 Berryman Ave', 'Mar Vista', 'August 2025', '156', '28', '82,700', '4 levels', 'of Type III-A over a subterranean garage',
                      'Four levels of wood frame over a subterranean garage',
                      'Type III-A wood frame, four levels, over a Type I-A subterranean garage', 'The Albert Group',
@@ -446,7 +464,7 @@ BUILT = {
                  'Wood frame over a garage at grade',
                  'Type V-A wood frame over a Type I-A garage at grade, four stories', 'Tighe Architecture',
                  'Four stories: Type V-A wood frame over a garage at grade, with 31 leasable units in five apartments. '
-                 'Delivered in 2020, it is the earliest of the eight completed buildings on this site.',
+                 'Delivered in 2020, it is the earliest of the nine completed buildings on this site.',
                  'p_bonner_hero', 'Bonner seen from above: a white four-story building with the San Fernando Valley behind it',
                  [('p_bonner_1', 'Courtyard', 'Paved courtyard with dining tables, an umbrella and an outdoor kitchen'),
                   ('p_bonner_2', 'Kitchen', 'Apartment kitchen with white cabinets and a wood dining table'),
@@ -545,16 +563,16 @@ def project_page(slug):
                   f'<figure style="margin: {px(m,48,28)}px 0 0"><a class="lbx" href="{B[b["hero"]]}" data-cap="{b["name"]}" aria-label="{b["name"]}: open photo 1 of {photo_count(slug)}" style="display: block">'
                   f'<img src="{B[b["hero"]]}" alt="{b["hero_alt"]}" style="display: block; width: 100%; aspect-ratio: {px(m,"16 / 9","4 / 3")}; object-fit: cover"></a>{cap}</figure>'
                   f'<div style="height: {px(m,56,32)}px"></div>'
-                  + stat_row(m, [(b['lu'], 'leasable units'), (b['sf'], 'square feet'), (b['levels'], b['levels_note']),
+                  + stat_row(m, [(b['lu'], unit_word(b['name'])), (b['sf'], 'square feet'), (b['levels'], b['levels_note']),
                                  (b['delivered'].split()[-1], f'delivered in {month}' if month else 'delivered')]),
                   pt=px(m, 40, 20), pb=px(m, 80, 48))
-        facts = [('Address', f'{b["addr"]}, {b["hood"]}'), ('Developer', 'Six Peak Capital'), ('Builder', 'LV Construction'), ('Structure', b['structure']),
+        facts = [('Address', f'{b["addr"]}, {b["hood"]}'), ('Developer', b['developer']), ('Builder', 'LV Construction'), ('Structure', b['structure']),
                  ('Program', b['program'] or f'{b["lu"]} leasable units in {b["apts"] if int(b["apts"]) > 9 else {"5": "five"}[b["apts"]]} apartments'), ('Architect', b['architect'])]
         fl = ''.join(f'<div style="display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid {BD}; font-size: 16px"><span style="color: {MU}">{a}</span><span style="color: {TX}">{v}</span></div>' for a, v in facts)
         story = sec(t, m, f'<div style="display: grid; grid-template-columns: {px(m,"minmax(0, 1.2fr) minmax(0, 0.8fr)","minmax(0, 1fr)")}; gap: {px(m,64,32)}px; align-items: start">'
                     f'<div>{head(m, "The building", b["headline"])}<div style="height: 20px"></div>'
                     f'<p style="margin: 0; font-size: {px(m,19,17)}px; line-height: 1.6; color: {TX}">{b["para"]}</p>'
-                    f'<p style="margin: 16px 0 0; font-size: {px(m,19,17)}px; line-height: 1.6; color: {MU}">Six Peak developed the building and LV built it.</p></div>'
+                    f'<p style="margin: 16px 0 0; font-size: {px(m,19,17)}px; line-height: 1.6; color: {MU}">{b["dev_line"]}</p></div>'
                     f'<div>{fl}</div></div>', bg=t['bg2'])
         photos = gallery(m, b, slug)
         names = [d[0] for d in DONE]
@@ -788,7 +806,7 @@ def explainer_player(m):
             f'<button type="button" class="lvx-re">Replay</button></div></div>')
 
 # ------------------------------------------------------------------ project map
-GEO = {'Berryman I': (34.00081, -118.41519), 'Berryman II': (34.00058, -118.41461), 'Reading': (33.95781, -118.38169), 'Wilton': (34.08223, -118.31343),
+GEO = {'Crenshaw': (33.99352, -118.33111), 'Berryman I': (34.00081, -118.41519), 'Berryman II': (34.00058, -118.41461), 'Reading': (33.95781, -118.38169), 'Wilton': (34.08223, -118.31343),
        'Venice': (34.00319, -118.43503), 'Oxford': (34.08277, -118.30789), 'Kenmore': (34.09248, -118.29727), 'Bonner': (34.17128, -118.37381), '2859 Francis Ave': (34.05690, -118.28801), '9033 Ramsgate Ave': (33.95471, -118.38276),
        '11143 Acama St': (34.14627, -118.37346), '5365 Crenshaw Blvd': (33.99352, -118.33111), '10953 Whipple St': (34.14815, -118.36883),
        '5150 Riverton / 5151 Denny': (34.16396, -118.36490), '11218 Califa St': (34.17752, -118.37518), '5655 Lexington Ave': (34.09286, -118.31236),
@@ -801,7 +819,7 @@ def pins():
         la, lo = GEO[name]
         out.append({'n': name, 'h': hood, 'l': line, 's': status, 'p': {'Market rate': 'mr', 'ED1': 'mr', '4% tax credit': 'tc'}.get(prog, ''), 'la': la, 'lo': lo})
     for name, hood, u, sf, yr, key, alt in DONE:
-        add(name, hood, f'{u} leasable units | Delivered {yr}', 'done', 'Market rate')
+        add(name, hood, f'{u} {unit_word(name)} | Delivered {yr}', 'done', 'Market rate')
         out[-1]['u'] = target('Project_' + SLUG[name], False)
     for name, hood, prog, u, when in UC:
         add(name, hood, f'{u} units | {prog}' + ('' if when.startswith('[') else f' | Completion {when}'), 'uc', prog)
@@ -852,10 +870,10 @@ def _pcard(t_, m, p, ratio='4 / 3', big=False):
 gen.pcard = _pcard      # the homepage's building cards lead to their project pages
 
 # =================================================================== HOME + PACKAGE (round 1 B, corrected)
-# ------------------------------------------------------------------ homepage: the eight finished buildings
-HOME_ROWS = [[('berryman-1', 'berryman-1-01'), ('oxford', 'oxford-01')],
-             [('bonner', 'bonner-01'), ('berryman-2', 'berryman-2-01'), ('wilton', 'wilton-01')],
-             [('venice', 'venice-01'), ('reading', 'reading-01'), ('kenmore', 'kenmore-01')]]
+# ------------------------------------------------------------------ homepage: the nine finished buildings
+HOME_ROWS = [[('crenshaw', 'crenshaw-01'), ('berryman-1', 'berryman-1-01')],
+             [('oxford', 'oxford-01'), ('bonner', 'bonner-01'), ('berryman-2', 'berryman-2-01')],
+             [('wilton', 'wilton-01'), ('venice', 'venice-01'), ('reading', 'reading-01'), ('kenmore', 'kenmore-01')]]
 
 def _gphoto(slug, f):
     return next(i for _, items in GALLERY[slug] for i in items if i['f'] == f)
@@ -863,20 +881,21 @@ def _gphoto(slug, f):
 def track_record(m, bg=None):
     """Track record on the homepage: one photo of each finished building, each leading to that building's page."""
     done = {SLUG[d[0]]: d for d in DONE}
-    def tile(slug, f, share, phone=False):
+    def tile(slug, f, share, phone=False, lead=False):       # lead: the showcase building runs the full width on a phone
         it, (name, hood, u, sf, yr, _, _) = _gphoto(slug, f), done[slug]
         big, mid = GIMG + it['f'] + '.jpg', GIMG + it['f'] + '-m.jpg'
-        shape = 'aspect-ratio: 4 / 3; object-fit: cover; object-position: 50% 62%' if phone else f'aspect-ratio: {it["w"]} / {it["h"]}; object-fit: cover'
-        flex = '' if phone else f'flex: {_ar(it):.4f} 1 0; min-width: 0; '
+        shape = (f'aspect-ratio: {"16 / 10" if lead else "4 / 3"}; object-fit: cover; object-position: 50% 62%') if phone else f'aspect-ratio: {it["w"]} / {it["h"]}; object-fit: cover'
+        flex = ('grid-column: 1 / -1; ' if lead else '') if phone else f'flex: {_ar(it):.4f} 1 0; min-width: 0; '
         return (f'<a class="ptile" href="#" data-proj="{slug}" style="{flex}display: block; text-decoration: none; color: {TX}">'
                 f'<span class="ptile-i" style="display: block; overflow: hidden; background: #E2E7F0"><img src="{mid}" srcset="{mid} {it["mw"]}w, {big} {it["w"]}w" sizes="{share:.0f}px" '
                 f'width="{it["w"]}" height="{it["h"]}" alt="{it["alt"]}" style="display: block; width: 100%; height: auto; {shape}"></span>'
                 f'<span style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-top: {px(phone,12,8)}px">'
                 f'<span class="ptile-n" style="font-family: {DISP}; font-weight: 600; font-size: {px(phone,22,17)}px; line-height: 1.2; color: {TX}">{name}</span>'
                 f'<span style="font-size: {px(phone,15,13)}px; color: {MU}; font-variant-numeric: tabular-nums" aria-label="Delivered {yr}">{yr}</span></span>'
-                f'<span style="display: block; margin-top: 2px; font-size: {px(phone,15,13)}px; line-height: 1.4; color: {MU}">{hood} | {u} leasable units</span></a>')
+                f'<span style="display: block; margin-top: 2px; font-size: {px(phone,15,13)}px; line-height: 1.4; color: {MU}">{hood} | {u} {unit_word(name)}</span></a>')
     if m:
-        tiles = ''.join(tile(slug, f, 180, True) for row in HOME_ROWS for slug, f in row)
+        flat = [sf for row in HOME_ROWS for sf in row]
+        tiles = ''.join(tile(slug, f, 372 if i == 0 else 180, True, lead=(i == 0)) for i, (slug, f) in enumerate(flat))
         grid = f'<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px">{tiles}</div>'
     else:
         grid = ''

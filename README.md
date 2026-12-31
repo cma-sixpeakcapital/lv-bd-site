@@ -11,7 +11,7 @@ The pages approved as mockups on 18 and 19 November 2026 ("Light editorial", ban
 | Homepage | `/` |
 | How we price (with the four stages from ROM to GMP) | `/how-we-price` |
 | Projects | `/projects` |
-| Project pages, one per completed building | `/projects/berryman-1`, `/projects/berryman-2`, `/projects/reading`, `/projects/wilton`, `/projects/venice`, `/projects/oxford`, `/projects/kenmore`, `/projects/bonner` |
+| Project pages, one per completed building | `/projects/crenshaw`, `/projects/berryman-1`, `/projects/berryman-2`, `/projects/reading`, `/projects/wilton`, `/projects/venice`, `/projects/oxford`, `/projects/kenmore`, `/projects/bonner` |
 | Affordable housing | `/affordable-housing` |
 | Team | `/team` |
 | Contact us | `/contact` |
@@ -24,7 +24,7 @@ On 22 December 2026 (Chris's website updates document) the package page was remo
 - `tools/sitegen/gen.py` and `gen2.py` hold the page content and layout (the same generator that drew the mockups).
 - `tools/sitegen/build_site.py` writes `site/*.html` and `static/site/site.css`. Run it after any change: `python3 tools/sitegen/build_site.py`.
 - `app.py` serves the built pages. Run locally with `python3 app.py`, then open http://localhost:5002.
-- The eight project pages come from one template and the `BUILT` table in `gen2.py` (address, structure, architect, photos). Add a building there and rebuild.
+- The nine project pages come from one template and the `BUILT` table in `gen2.py` (address, structure, architect, photos). Add a building there and rebuild.
 - Photos used by the pages are in `static/site/img/` (project page photos in `static/site/img/projects/`). Team headshots are stored there too, not loaded from Squarespace.
 - `static/images/` and `templates/` are the current live site's files, kept untouched for reference and for the project photo library.
 
@@ -65,6 +65,10 @@ Notes sent from any address other than lvllc.com carry "[Draft site test]" in th
 ## Project photo galleries
 
 Each completed-building page shows 10 to 14 photos, grouped as the building, shared spaces and apartments, with a full-screen viewer (arrows, arrow keys, swipe). The list and the sizing script are in `tools/project_photos/` (see its README). The viewer is in `tools/sitegen/site.js` and `extra.css`.
+
+## The showcase building
+
+Crenshaw (5365 Crenshaw Blvd, known as The Clark) is the showcase since 31 December 2026: it is the homepage photo, the first photo in Track record, the full-width first card on the Projects page and the default share picture. To change the showcase, reorder `DONE` and `HOME_ROWS` in `gen2.py`, change the photo and caption in `hero_home` in `gen.py`, and remake `static/site/img/share/home.jpg`. The large Crenshaw photo and its share pictures come from `tools/project_photos/crenshaw_hero.py`. Crenshaw counts apartments; the other completed buildings count leasable units (`UNIT_WORD` in `gen2.py`).
 
 ## Share previews and search engines
 

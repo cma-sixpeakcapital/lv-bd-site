@@ -264,7 +264,7 @@ PROJ = [('Berryman I', 'Mar Vista', '156 leasable units', 'Delivered 2025', 'ber
         ('Reading', 'Westchester', '124 leasable units', 'Delivered 2025', 'reading', 'Reading, a five-story blue and white building'),
         ('Wilton', 'Hollywood', '132 leasable units', 'Delivered 2026', 'wilton', 'Wilton, seen from the street corner'),
         ('Venice', 'Mar Vista', '112 leasable units', 'Delivered 2023', 'venice', 'Venice, a four-story white and black building')]
-TRACK = [('8', 'buildings completed since 2020'), ('10', 'under construction, 927 units'),
+TRACK = [('9', 'buildings completed since 2020'), ('9', 'under construction, 879 units'),
          ('About $150M', 'bonding capacity for affordable and tax credit work')]
 
 def pcard(t, m, p, ratio='4 / 3', big=False):
@@ -391,8 +391,9 @@ def hero_home(t, m):
         top = (f'{eb}<div style="height: 22px"></div>{h1(t, m, H1_HOME, d=76, p=42, mw=1040)}<div style="height: {px(m,36,22)}px"></div>'
                f'<div style="display: grid; grid-template-columns: {px(m,"minmax(0, 1fr) auto","minmax(0, 1fr)")}; gap: {px(m,48,24)}px; align-items: end">'
                f'{lead(t, m, SUB_HOME, 520)}{cta_home(t, m)}</div>')
-        photo = (f'<figure style="margin: {px(m,64,36)}px 0 0"><img src="{BLOB["berry"]}" alt="Berryman I at dusk" style="display: block; width: 100%; aspect-ratio: {px(m,"21 / 9","4 / 3")}; object-fit: cover">'
-                 f'<figcaption style="margin-top: 12px; font-size: 14px; line-height: 1.5; color: {t["muted"]}"><span style="display: block">Berryman I, Mar Vista. 156 leasable units. Developed by Six Peak, built by LV, delivered 2025.</span>'
+        photo = (f'<figure style="margin: {px(m,64,36)}px 0 0"><img src="{BLOB["clark"]}" alt="Crenshaw seen from across Crenshaw Boulevard: a six-story building in grey, white and orange with red balconies" '
+                 f'style="display: block; width: 100%; aspect-ratio: {px(m,"21 / 9","4 / 3")}; object-fit: cover; object-position: {px(m,"50% 45%","52% 50%")}">'
+                 f'<figcaption style="margin-top: 12px; font-size: 14px; line-height: 1.5; color: {t["muted"]}"><span style="display: block">Crenshaw, South Los Angeles. 48 apartments over ground-floor retail. Developed by Praxis Development Group with Six Peak, built by LV, delivered December 2026.</span>'
                  f'<span style="display: block; margin-top: 4px; color: {t["text"]}">{NOTE_HOME}</span></figcaption></figure>')
         return sec(t, m, top + photo, pt=px(m, 88, 44), pb=0)
     left = (f'<div>{eb}<div style="height: 20px"></div>{h1(t, m, H1_HOME, d=56, p=36, mw=560)}<div style="height: 20px"></div>{lead(t, m, SUB_HOME, 520)}'

@@ -6,6 +6,7 @@ Sources (30 Dec 2026):
   bdb  Six Peak Dropbox, Investments/Los Angeles/Closed/Bonner 5544/Photos/Professional Photos/WEB/Outdoors _ Web/
   bdn  Six Peak Dropbox, Investments/Los Angeles/Closed/Bonner 5544/Photos/Completed Photos/
   odb  Six Peak Dropbox, Investments/Los Angeles/Closed/Melrose 4918/Photos/Professional Photos/Building Exterior/   (Melrose 4918 is the Oxford building)
+  clk  The Clark (5365 Crenshaw), 'Phase 1 Presentations' photo selects of 20 December 2026, photographs by Daniel Rhone   (added 31 Dec 2026)
 
 Each entry: (source, file, caption, alt text). Groups print in the order given.
 Left out on purpose: laundry closets, empty garages, bike rooms, mail rooms, near-duplicate angles, aerials with a map pin drawn on them,
@@ -14,6 +15,22 @@ and the Bonner photo of the operator's sign.
 B, S, A = 'The building', 'Shared spaces', 'Apartments'
 
 PHOTOS = {
+    'crenshaw': ('crenshaw', [
+        # the page's large photo at the top is TheClark_EAST-elevation_DSF9829.jpg, cropped by tools/project_photos/crenshaw_hero.py
+        (B, [('clk', 'TheClark - Photo Selects - Corner - NORTH-EAST/TheClark_NORTH-EAST-corner_DSF0001.jpg', 'Upper floors and roof deck', 'The upper floors of Crenshaw stepping back to a roof deck with red railings'),
+             ('clk', 'TheClark - Photo Selects - Corner - SOUTH-EAST/TheClark_SOUTH-EAST-corner_DSF9878.jpg', 'Corner glazing', 'Looking up at the glazed corner of Crenshaw, with red balconies against a deep blue sky'),
+             ('clk', 'TheClark - Photo Selects - Corner - NORTH-EAST/TheClark_NORTH-EAST-corner_DSF9886.jpg', 'From the street corner', 'Looking up at Crenshaw from the corner: white walls, orange panels and red balconies'),
+             ('clk', 'TheClark - Photo Selects - Elevation - SOUTH/TheClark_SOUTH-elevation_DSF9812.jpg', 'Balconies on 54th Street', 'Two balconies with patterned steel railings on the 54th Street side'),
+             ('clk', 'TheClark - Photo Selects - Elevation - SOUTH/TheClark_SOUTH-elevation_DSF9897.jpg', 'Balconies from below', 'A stack of red balconies with patterned railings, seen from the sidewalk'),
+             ('clk', 'TheClark - Photo Selects - Elevation - EAST/TheClark_EAST-elevation_DSF9823.jpg', 'Crenshaw Boulevard front', 'The Crenshaw Boulevard front, six stories with balconies at every floor')]),
+        (S, [('clk', 'TheClark - Photo Selects - Amenity-Room/TheClark_Amenity-Room_NEcorner_DSF0601.jpg', 'Amenity room', 'Amenity room with a wood ceiling, deep blue walls and a glass door onto a balcony'),
+             ('clk', 'TheClark - Photo Selects - Amenity-Room/TheClark_Amenity-Room_SEcorner_DSF0607.jpg', 'Amenity room kitchen', 'Amenity room kitchen with a long counter and a tiled back wall'),
+             ('clk', 'TheClark - Photo Selects - Amenity-Room/TheClark_Amenity-Room_Deck_WEST-view_DSF0625.jpg', 'Looking west from the deck', 'Palm trees to the horizon, seen from the amenity deck')]),
+        (A, [('clk', 'TheClark - Photo Selects - Unit 411/TheClark_Unit411_Kitchen_DSF0280.jpg', 'Kitchen', 'Apartment kitchen with pale wood cabinets, a gas range and a door onto a balcony'),
+             ('clk', 'TheClark - Photo Selects - Unit 310/TheClark_Unit310_MainRoom_SEcorner_DSF0247.jpg', 'Kitchen and living room', 'Apartment living room with a kitchen along one wall and a large window'),
+             ('clk', 'TheClark - Photo Selects - Unit 503/TheClark_Unit503_MainRoom_SEcorner_DSF0311.jpg', 'Corner apartment', 'Corner living room with floor-to-ceiling glass on two sides'),
+             ('clk', 'TheClark - Photo Selects - Unit 503/TheClark_Unit503_Balcony_SOUTH-EAST-view_Crenshaw-Blvd_DSF0327.jpg', 'Crenshaw Boulevard and the Metro K Line', 'Crenshaw Boulevard from a fifth-floor balcony, with a Metro K Line train passing'),
+             ('clk', 'TheClark - Photo Selects - Unit 503/TheClark_Unit503_Balcony_EAST-view_DTLA_DSF1747.jpg', 'Downtown from the fifth floor', 'The downtown Los Angeles skyline and the mountains, seen from a fifth-floor balcony')])]),
     'berryman-1': ('berryman1', [
         (B, [('old', '2.jpg', 'Street front at dusk', 'Berryman I street front at dusk: four stories of dark and white panels with lit balconies'),
              ('old', '4.jpg', 'From the corner at dusk', 'Berryman I at dusk seen from an angle, with lit balconies and the entry below'),

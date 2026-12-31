@@ -51,9 +51,10 @@ for k in list(gen.BLOB):
 
 gen.BLOB['francis'] = IMG + 'francis-rendering.jpg'
 gen.BLOB['bonner'] = IMG + 'bonner.jpg'
+gen.BLOB['clark'] = IMG + 'crenshaw.jpg'        # Crenshaw (The Clark): the homepage photo and the project page's large photo
 for _slug, _bd in gen2.BUILT.items():           # one page per completed building
     PAGES['Project_' + _slug] = ('/projects/' + _slug, 'projects-' + _slug + '.html', f'{_bd["name"]}, {_bd["hood"]} | LV Construction',
-                                 f'{_bd["addr"]}, {_bd["hood"]}: developed by Six Peak Capital and built by LV Construction.')
+                                 f'{_bd["addr"]}, {_bd["hood"]}: {_bd["dev_short"]}.')
     for _k in [_bd['hero']] + [g[0] for g in _bd['gal']]:
         if _k.startswith('p_'):
             _, _s, _n = _k.split('_')
@@ -159,7 +160,7 @@ MAP_HEAD = ('<link rel="stylesheet" href="/static/site/vendor/leaflet/leaflet.cs
 
 # Share previews and search engines need full addresses. The preview site carries the same ones: it tells search engines to stay out.
 SITE = 'https://lvllc.com'
-SHARE = {'Home': ('home', 'Berryman I at dusk, seen from above'), 'Projects': ('projects', 'Oxford seen from above at sunset'),
+SHARE = {'Home': ('home', 'Crenshaw seen from across Crenshaw Boulevard'), 'Projects': ('projects', 'Oxford seen from above at sunset'),
          'Affordable': ('affordable', 'Rendering of 2859 Francis Ave'),
          **{'Project_' + _s: (_s, _b['hero_alt'].split(':')[0]) for _s, _b in gen2.BUILT.items()}}
 COMPANY = {'@context': 'https://schema.org', '@type': 'GeneralContractor', 'name': 'LV Construction', 'url': SITE + '/',
